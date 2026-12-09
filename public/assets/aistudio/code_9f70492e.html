@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+
+<html lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ESTOKIO — Receções, Compras &amp; Fornecedores</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#246bfd",
+            "on-secondary-fixed-variant": "#354862",
+            "surface-dim": "#d1daf4",
+            "surface-bright": "#f9f9ff",
+            "surface-container-highest": "#d9e2fc",
+            "secondary": "#4d5f7b",
+            "outline-variant": "#c2c6d8",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f1f3ff",
+            "on-error-container": "#93000a",
+            "surface-variant": "#d9e2fc",
+            "on-secondary-container": "#4f627e",
+            "on-primary-fixed-variant": "#003ea6",
+            "secondary-container": "#cbdeff",
+            "primary-fixed-dim": "#b3c5ff",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#0054d8",
+            "tertiary-container": "#6e7681",
+            "secondary-fixed-dim": "#b5c8e8",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#b3c5ff",
+            "surface-container-high": "#e1e8ff",
+            "error-container": "#ffdad6",
+            "inverse-on-surface": "#edf0ff",
+            "on-primary-fixed": "#00174a",
+            "tertiary-fixed": "#dbe3f0",
+            "on-surface-variant": "#424655",
+            "secondary-fixed": "#d4e3ff",
+            "on-secondary": "#ffffff",
+            "on-background": "#121b2e",
+            "on-tertiary-container": "#fffdff",
+            "tertiary": "#555e68",
+            "background": "#f9f9ff",
+            "inverse-surface": "#273044",
+            "surface-container": "#e9edff",
+            "surface": "#f9f9ff",
+            "tertiary-fixed-dim": "#bfc7d4",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#071c35",
+            "outline": "#737687",
+            "on-surface": "#121b2e",
+            "on-tertiary-fixed": "#141c25",
+            "primary-fixed": "#dbe1ff",
+            "primary": "#0052d6",
+            "on-tertiary-fixed-variant": "#3f4752",
+            "on-primary-container": "#fffeff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-desktop": "2rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-xl": "1.75rem",
+            "gutter-desktop": "1.5rem",
+            "space-lg": "1.25rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "metric-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "metric-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "badge": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "metric-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "metric-md": ["19px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["17px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "badge": ["10px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #c2c6d8;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #737687;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased font-body-md flex h-screen overflow-hidden selection:bg-secondary-container selection:text-on-primary-fixed">
+<!-- LEFT SIDEBAR NAVIGATION (Desktop 240px) -->
+<aside class="w-64 bg-surface-container-lowest flex flex-col justify-between flex-shrink-0 z-20 shadow-[1px_0_0_0_#E7ECF3]">
+<!-- Brand & Top Section -->
+<div class="flex flex-col">
+<!-- Logo Branding -->
+<div class="h-16 flex items-center px-space-lg gap-space-sm shadow-[inset_0_-1px_0_0_#E7ECF3]">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-metric-lg text-headline-sm">
+<span class="material-symbols-outlined text-on-primary text-[20px]" data-icon="restaurant">restaurant</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">ESTOKIO</span>
+<span class="font-label-sm text-label-sm text-tertiary">F&amp;B Operations</span>
+</div>
+</div>
+<!-- Nav Items -->
+<nav class="p-space-sm space-y-0.5 custom-scroll overflow-y-auto max-h-[calc(100vh-220px)]">
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined text-tertiary group-hover:text-primary transition-colors text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined text-tertiary group-hover:text-primary transition-colors text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventário</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined text-tertiary group-hover:text-primary transition-colors text-[20px]" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-md text-label-md">Compras</span>
+</a>
+<!-- ACTIVE ITEM: Receções -->
+<a class="flex items-center justify-between px-space-md py-2.5 rounded-xl bg-primary-container text-on-primary font-semibold shadow-sm transition-all" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-on-primary text-[20px]" data-icon="local_shipping" data-weight="fill" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="font-label-md text-label-md text-on-primary">Receções</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-surface-container-lowest"></span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined text-tertiary group-hover:text-primary transition-colors text-[20px]" data-icon="sync_alt">sync_alt</span>
+<span class="font-label-md text-label-md">Transferências</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined text-tertiary group-hover:text-primary transition-colors text-[20px]" data-icon="delete_outline">delete_outline</span>
+<span class="font-label-md text-label-md">Desperdício</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined text-tertiary group-hover:text-primary transition-colors text-[20px]" data-icon="checklist">checklist</span>
+<span class="font-label-md text-label-md">Tarefas</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined text-tertiary group-hover:text-primary transition-colors text-[20px]" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Relatórios</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined text-tertiary group-hover:text-primary transition-colors text-[20px]" data-icon="storefront">storefront</span>
+<span class="font-label-md text-label-md">Fornecedores</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined text-tertiary group-hover:text-primary transition-colors text-[20px]" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Definições</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Promo Banner (Plano Pro Card) -->
+<div class="p-space-md">
+<div class="p-3.5 bg-inverse-surface rounded-xl text-inverse-on-surface shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between mb-2">
+<span class="font-badge text-badge px-2 py-0.5 rounded-full bg-primary-container text-on-primary">PRO MAPUTO</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim text-[18px]" data-icon="verified">verified</span>
+</div>
+<p class="font-label-sm text-label-sm font-semibold text-inverse-on-surface mb-1">Plano Gastronomia Pro</p>
+<p class="font-body-sm text-body-sm text-tertiary-fixed-dim mb-3">Auditoria contínua de guias com IA JARVIS ativa.</p>
+<div class="w-full bg-surface-variant/20 rounded-full h-1.5 mb-2 overflow-hidden">
+<div class="bg-primary-container h-1.5 rounded-full" style="width: 78%"></div>
+</div>
+<div class="flex justify-between items-center text-tertiary-fixed-dim font-label-sm text-[10px]">
+<span>780 / 1.000 Guias</span>
+<span class="text-primary-fixed-dim font-bold">78%</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- MAIN VIEW CONTAINER -->
+<div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+<!-- TOP HEADER -->
+<header class="h-16 bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(16,36,61,0.04)] px-space-xl flex items-center justify-between gap-space-lg flex-shrink-0 z-10">
+<!-- Search Input -->
+<div class="flex-1 max-w-xl relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface rounded-xl border border-outline-variant/50 font-body-md text-on-surface placeholder:text-tertiary focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/15 transition-all text-sm" placeholder="Pesquisar encomendas, guias ou fornecedores..." type="text"/>
+</div>
+<!-- Right Controls: Restaurant switcher, alerts, user profile -->
+<div class="flex items-center gap-space-md">
+<!-- Restaurant Switcher Dropdown -->
+<button class="flex items-center gap-2 px-3 py-1.5 bg-surface rounded-xl border border-outline-variant/60 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="apartment">apartment</span>
+<span class="font-label-md text-label-md text-on-surface">Restaurante Central</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="expand_more">expand_more</span>
+</button>
+<!-- Notification Bell with Badge -->
+<div class="relative">
+<button class="w-9 h-9 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+</button>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="h-6 w-px bg-outline-variant/40"></div>
+<!-- User Profile Pill -->
+<div class="flex items-center gap-2.5 pl-1">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-fixed-variant flex items-center justify-center font-bold text-sm ring-1 ring-outline-variant/50">
+            CR
+          </div>
+<div class="hidden xl:flex flex-col text-left">
+<span class="font-label-md text-label-md text-on-surface leading-tight">Chef Rafael</span>
+<span class="font-label-sm text-label-sm text-tertiary">Diretor de Operações</span>
+</div>
+</div>
+</div>
+</header>
+<!-- WORKSPACE CANVAS (Scrollable area) -->
+<main class="flex-1 overflow-y-auto custom-scroll p-space-xl bg-background space-y-space-lg">
+<!-- MAIN VIEW HEADER -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-badge text-badge px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-bold tracking-wider">MÓDULO DE ENTRADA</span>
+<span class="text-tertiary text-xs">• Maputo Hub</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Receções &amp; Compras de Fornecedores</h1>
+<p class="font-body-md text-body-md text-tertiary mt-0.5">Registo e conferência de entregas, controlo de guias e discrepâncias</p>
+</div>
+<!-- Action cluster -->
+<div class="flex items-center gap- space-sm">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-outline-variant/60 bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary" data-icon="filter_list">filter_list</span>
+<span>Filtrar</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-outline-variant/60 bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary" data-icon="file_download">file_download</span>
+<span>Exportar Relatório</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-container text-on-primary hover:bg-primary transition-all font-label-md text-label-md shadow-sm active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span>+ Nova Encomenda / Receção</span>
+</button>
+</div>
+</div>
+<!-- KPI SUMMARY CARDS ROW -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl border border-outline-variant/40 shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-tertiary mb-2">
+<span class="font-label-md text-label-md">Receções Hoje</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="schedule">schedule</span>
+</span>
+</div>
+<div>
+<div class="font-metric-lg text-metric-lg text-on-surface">3 agendadas</div>
+<div class="flex items-center gap-2 mt-1.5 font-label-sm text-label-sm text-tertiary">
+<span class="text-primary-container font-semibold">1 concluída</span>
+<span>•</span>
+<span class="text-error font-semibold">2 pendentes</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl border border-outline-variant/40 shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-tertiary mb-2">
+<span class="font-label-md text-label-md">Valor Total em Receção</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+</span>
+</div>
+<div>
+<div class="font-metric-lg text-metric-lg text-on-surface">18.450 MT</div>
+<div class="flex items-center gap-1 mt-1.5 font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="receipt_long">receipt_long</span>
+<span>4 faturas associadas</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl border border-outline-variant/40 shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-tertiary mb-2">
+<span class="font-label-md text-label-md">Taxa de Conformidade</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="verified_user">verified_user</span>
+</span>
+</div>
+<div>
+<div class="font-metric-lg text-metric-lg text-on-surface">98.2%</div>
+<div class="flex items-center gap-1.5 mt-1.5 font-label-sm text-label-sm text-on-secondary-fixed-variant">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>Sem discrepâncias graves</span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl border border-outline-variant/40 shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-tertiary mb-2">
+<span class="font-label-md text-label-md">Entrega Pendente</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]" data-icon="pending_actions">pending_actions</span>
+</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface truncate" title="Distribuidora Silva &amp; Lacticínios Sul">Distribuidora Silva &amp; Lacticínios Sul</div>
+<div class="flex items-center gap-1 mt-1.5 font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="near_me">near_me</span>
+<span>Em trânsito com previsão hoje</span>
+</div>
+</div>
+</div>
+</section>
+<!-- MAIN SPLIT WORKSPACE: Table (Left/Center 65%) + Detail Inspector (Right 35%) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT/CENTER: DELIVERIES & PURCHASE ORDERS TABLE (col-span-8) -->
+<div class="xl:col-span-8 bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] overflow-hidden">
+<!-- Table Controls & Tabs Bar -->
+<div class="p-space-md border-b border-outline-variant/30 flex flex-wrap items-center justify-between gap- space-sm">
+<!-- Filter Tabs -->
+<div class="flex items-center p-1 bg-surface-container-low rounded-xl">
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-tertiary hover:text-on-surface transition-colors">Todas (6)</button>
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-primary-container font-bold shadow-sm">Em Conferência (1)</button>
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-tertiary hover:text-on-surface transition-colors">Agendadas (2)</button>
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-tertiary hover:text-on-surface transition-colors">Concluídas (3)</button>
+</div>
+<!-- Table Quick Search -->
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-tertiary text-[18px]" data-icon="search">search</span>
+<input class="pl-8 pr-3 py-1 bg-surface rounded-lg border border-outline-variant/40 font-body-sm text-sm focus:outline-none focus:border-primary-container text-on-surface w-44" placeholder="Filtrar tabela..." type="text"/>
+</div>
+<button class="p-1.5 rounded-lg text-tertiary hover:bg-surface-container-low transition-colors" title="Mais opções">
+<span class="material-symbols-outlined text-[20px]" data-icon="tune">tune</span>
+</button>
+</div>
+</div>
+<!-- The Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/60 border-b border-outline-variant/30 text-tertiary font-label-sm text-label-sm">
+<th class="py-3 px-4 font-semibold">N° GUIA / ENCOMENDA</th>
+<th class="py-3 px-4 font-semibold">FORNECEDOR</th>
+<th class="py-3 px-4 font-semibold">ITENS</th>
+<th class="py-3 px-4 font-semibold">VALOR FATURADO</th>
+<th class="py-3 px-4 font-semibold">DATA / HORA</th>
+<th class="py-3 px-4 font-semibold">ESTADO</th>
+<th class="py-3 px-4 font-semibold text-right">AÇÕES</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 font-body-md text-sm">
+<!-- Row 1: Selected / Em Conferência -->
+<tr class="bg-primary-fixed/20 hover:bg-primary-fixed/30 transition-colors border-l-4 border-l-primary-container">
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="description">description</span>
+<span class="font-bold text-primary-container">FT-2025/89</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface">
+<div class="flex flex-col">
+<span class="font-bold">Distribuidora Silva</span>
+<span class="font-label-sm text-label-sm text-tertiary">Produtos Frescos &amp; Mercearia</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-tertiary font-body-sm text-body-sm">
+<span class="font-semibold text-on-surface">14 itens</span>
+<span class="block text-xs text-outline truncate max-w-[140px]">Tomate, Frango, Azeite...</span>
+</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface">
+                    4.850 MT
+                  </td>
+<td class="py-3.5 px-4 text-tertiary font-body-sm text-body-sm">
+                    Hoje <span class="font-semibold text-on-surface">10:45</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-primary-container font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+                      Em conferência
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md shadow-sm transition-all">
+<span>Continuar Conferência</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Agendada -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="receipt">receipt</span>
+<span class="font-medium text-on-surface">ENC-9921</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface">
+<div class="flex flex-col">
+<span class="font-bold">Lacticínios Sul</span>
+<span class="font-label-sm text-label-sm text-tertiary">Frio / Laticínios</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-tertiary font-body-sm text-body-sm">
+<span class="font-semibold text-on-surface">6 itens</span>
+<span class="block text-xs text-outline truncate max-w-[140px]">Leite, Manteiga, Queijo</span>
+</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface">
+                    3.200 MT
+                  </td>
+<td class="py-3.5 px-4 text-tertiary font-body-sm text-body-sm">
+                    Hoje <span class="font-semibold text-on-surface">14:00</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                      Agendada
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-outline-variant/60 bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="play_arrow">play_arrow</span>
+<span>Iniciar</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Concluída -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="task_alt">task_alt</span>
+<span class="font-medium text-on-surface">FT-2025/84</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface">
+<div class="flex flex-col">
+<span class="font-bold">Hortas de Maputo</span>
+<span class="font-label-sm text-label-sm text-tertiary">Hortícolas Locais</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-tertiary font-body-sm text-body-sm">
+<span class="font-semibold text-on-surface">8 itens</span>
+<span class="block text-xs text-outline truncate max-w-[140px]">Cebola, Alface, Cenoura</span>
+</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface">
+                    2.100 MT
+                  </td>
+<td class="py-3.5 px-4 text-tertiary font-body-sm text-body-sm">
+                    Ontem <span class="font-semibold text-on-surface">09:30</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                      Concluída
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-tertiary hover:text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="visibility">visibility</span>
+<span>Ver Guia</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Com Discrepância -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-error text-[18px]" data-icon="warning">warning</span>
+<span class="font-medium text-on-surface">FT-2025/81</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface">
+<div class="flex flex-col">
+<span class="font-bold">Carnes &amp; Mariscos Lda</span>
+<span class="font-label-sm text-label-sm text-tertiary">Proteínas &amp; Congelados</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-tertiary font-body-sm text-body-sm">
+<span class="font-semibold text-on-surface">12 itens</span>
+<span class="block text-xs text-error font-medium truncate max-w-[150px]">-2 kg camarão (Quebra)</span>
+</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface">
+                    8.300 MT
+                  </td>
+<td class="py-3.5 px-4 text-tertiary font-body-sm text-body-sm">
+                    03/07/2025
+                  </td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]" data-icon="error">error</span>
+                      Com Discrepância
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-outline-variant/60 bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors">
+<span>Ver Detalhes</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Pagination -->
+<div class="p- space-md border-t border-outline-variant/30 flex items-center justify-between text-tertiary font-label-sm text-label-sm bg-surface-container-lowest">
+<span>A mostrar 4 de 6 registos ativos</span>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded-lg border border-outline-variant/40 text-tertiary hover:bg-surface-container-low disabled:opacity-50" disabled="">Anterior</button>
+<button class="px-2.5 py-1 rounded-lg bg-primary-container text-on-primary font-bold">1</button>
+<button class="px-2.5 py-1 rounded-lg border border-outline-variant/40 text-on-surface hover:bg-surface-container-low">2</button>
+<button class="px-2.5 py-1 rounded-lg border border-outline-variant/40 text-on-surface hover:bg-surface-container-low">Seguinte</button>
+</div>
+</div>
+</div>
+<!-- RIGHT SIDE: DETAIL INSPECTOR PANEL (col-span-4) -->
+<div class="xl:col-span-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] p-space-lg flex flex-col space-y-space-md">
+<!-- Inspector Header -->
+<div class="flex items-start justify-between pb-space-sm border-b border-outline-variant/30">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-badge text-badge px-2 py-0.5 rounded-full bg-primary-fixed text-primary-container font-bold">EM CONFERÊNCIA ATIVA</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Guia FT-2025/89</h2>
+<p class="font-body-md text-body-md font-semibold text-primary">Distribuidora Silva</p>
+</div>
+<button class="p-1 rounded-lg text-tertiary hover:bg-surface-container-low transition-colors" title="Expandir">
+<span class="material-symbols-outlined text-[20px]" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+<!-- Transport Metadata -->
+<div class="p-3 bg-surface rounded-xl border border-outline-variant/40 space-y-2">
+<div class="flex items-center justify-between text-xs">
+<span class="text-tertiary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="local_shipping">local_shipping</span>
+                Veículo refrigerado n° 04
+              </span>
+<span class="font-semibold text-on-surface">Matrícula: AB-92-MC</span>
+</div>
+<div class="flex items-center justify-between text-xs pt-1 border-t border-outline-variant/20">
+<span class="text-tertiary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="badge">badge</span>
+                Motorista
+              </span>
+<span class="font-semibold text-on-surface">Carlos Mondlane</span>
+</div>
+</div>
+<!-- Checklist Progress -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Progresso da Conferência</span>
+<span class="font-label-md text-label-md text-primary-container font-bold">3 de 14 itens conferidos</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+<div class="bg-primary-container h-2 rounded-full transition-all duration-300" style="width: 21.4%"></div>
+</div>
+</div>
+<!-- Verified Items Mini-List -->
+<div class="space-y-2">
+<span class="font-label-sm text-label-sm text-tertiary tracking-wide uppercase">Últimos itens verificados</span>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-sm text-on-surface font-medium">Tomate Fresco</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-bold">10 kg</span>
+<span class="font-badge text-badge px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant">OK</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-sm text-on-surface font-medium">Frango do Campo</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-bold">8 kg</span>
+<span class="font-badge text-badge px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant">OK</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-sm text-on-surface font-medium">Azeite Extra Virgem</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-bold">3 un</span>
+<span class="font-badge text-badge px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant">OK</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Discrepancy Live Indicator -->
+<div class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-low border border-outline-variant/30 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[20px]" data-icon="health_and_safety">health_and_safety</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">0 divergências detetadas até ao momento</span>
+</div>
+<!-- JARVIS AI Insight Card (Dark Accent Tier) -->
+<div class="p-3.5 bg-inverse-surface rounded-xl text-inverse-on-surface shadow-sm relative border border-secondary/30">
+<div class="flex items-center gap-2 mb-1.5 text-primary-fixed-dim">
+<span class="material-symbols-outlined text-[18px]" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider">Sugestão IA (JARVIS)</span>
+</div>
+<p class="font-body-sm text-body-sm text-tertiary-fixed-dim leading-relaxed">
+              A temperatura do veículo (3.2°C) cumpre os requisitos de cadeia de frio para aves e lacticínios. Lote validado automaticamente com registo sanitário do fornecedor.
+            </p>
+</div>
+<!-- Inspector Action Buttons -->
+<div class="pt-2 flex flex-col gap-2">
+<button class="w-full py-2.5 px-4 rounded-xl bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md font-semibold shadow-sm transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+<span>Confirmar Receção Total</span>
+</button>
+<button class="w-full py-2.5 px-4 rounded-xl border border-outline-variant/60 text-error hover:bg-error-container/30 font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="rule">rule</span>
+<span>Registar Divergência</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

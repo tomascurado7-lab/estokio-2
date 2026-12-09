@@ -1,0 +1,6 @@
+{
+  "name": "Estokio",
+  "description": "Aplicativo de gestão inteligente de estoque e vendas para controle ágil de produtos, entradas e saídas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,227 @@
+{
+  "entities": {
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Tenant restaurant organization in Safe Stock multi-tenant platform",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "code": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 240 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "plan": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "name", "ownerId"]
+    },
+    "RestaurantMember": {
+      "title": "RestaurantMember",
+      "description": "User membership link granting access to a specific restaurant tenant",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["owner", "chef", "manager", "staff"] },
+        "email": { "type": "string", "maxLength": 200 },
+        "joinedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "restaurantId", "userId", "role"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile with active restaurant tenant link",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "restaurantId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "role": { "type": "string", "enum": ["owner", "chef", "manager", "staff"] },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "email", "restaurantId"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory product item scoped to a specific restaurant tenant and owner",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "currentStock": { "type": "number", "minimum": 0 },
+        "minStock": { "type": "number", "minimum": 0 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["normal", "critico", "atencao"] },
+        "expiryDate": { "type": "string", "maxLength": 64 },
+        "supplier": { "type": "string", "maxLength": 120 },
+        "pricePerUnit": { "type": "number", "minimum": 0 },
+        "imageUrl": { "type": "string", "maxLength": 500000 },
+        "brand": { "type": "string", "maxLength": 100 },
+        "variant": { "type": "string", "maxLength": 100 },
+        "sizeWeight": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageSource": { "type": "string", "enum": ["ai", "upload", "url", "default"] },
+        "imageIllustrative": { "type": "boolean" },
+        "lots": { "type": "array", "maxItems": 200 },
+        "movements": { "type": "array", "maxItems": 500 },
+        "areaDistribution": { "type": "array", "maxItems": 20 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "restaurantId", "ownerId", "name", "category", "unit", "currentStock", "minStock", "location", "status"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Immutable append-only stock movement ledger record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 150 },
+        "type": { "type": "string", "enum": ["consumo", "rececao", "desperdicio", "transferencia", "ajuste"] },
+        "title": { "type": "string", "maxLength": 200 },
+        "amount": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 24 },
+        "location": { "type": "string", "maxLength": 80 },
+        "destinationLocation": { "type": "string", "maxLength": 80 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "user": { "type": "string", "maxLength": 120 },
+        "reason": { "type": "string", "maxLength": 240 }
+      },
+      "required": ["id", "restaurantId", "ownerId", "productId", "type", "amount", "unit", "location", "timestamp"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Daily operational task in Safe Stock management",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 500 },
+        "timeSlot": { "type": "string", "maxLength": 64 },
+        "urgency": { "type": "string", "enum": ["Alta", "Média", "Baixa"] },
+        "category": { "type": "string", "maxLength": 64 },
+        "assignee": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pendente", "em_curso", "concluida", "agendada", "critico", "atrasada"] },
+        "icon": { "type": "string", "maxLength": 64 },
+        "location": { "type": "string", "maxLength": 80 },
+        "dueDate": { "type": "string", "maxLength": 64 },
+        "targetRoute": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "restaurantId", "ownerId", "title", "timeSlot", "urgency", "category", "status"]
+    },
+    "Delivery": {
+      "title": "Delivery",
+      "description": "Goods receiving and supplier purchase delivery order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "guideNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "supplier": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "itemsCount": { "type": "number", "minimum": 0 },
+        "totalAmount": { "type": "number", "minimum": 0 },
+        "date": { "type": "string", "maxLength": 64 },
+        "time": { "type": "string", "maxLength": 64 },
+        "vehicle": { "type": "string", "maxLength": 80 },
+        "driver": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["em_conferencia", "agendada", "concluida", "com_discrepancia"] },
+        "discrepancyNote": { "type": "string", "maxLength": 500 },
+        "items": { "type": "array", "maxItems": 200 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "restaurantId", "ownerId", "guideNumber", "supplier", "totalAmount", "status"]
+    },
+    "WasteRecord": {
+      "title": "WasteRecord",
+      "description": "Immutable loss and waste recording entry with calculated financial impact in MT",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 150 },
+        "quantity": { "type": "number", "minimum": 0 },
+        "unit": { "type": "string", "maxLength": 24 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "cost": { "type": "number", "minimum": 0 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "location": { "type": "string", "maxLength": 80 },
+        "note": { "type": "string", "maxLength": 500 },
+        "evidencePhoto": { "type": "string", "maxLength": 500000 },
+        "requiresAudit": { "type": "boolean" }
+      },
+      "required": ["id", "restaurantId", "ownerId", "productId", "quantity", "unit", "reason", "cost", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/restaurants/{restaurantId}": {
+      "schema": { "$ref": "#/entities/Restaurant" },
+      "description": "Restaurant tenant root documents"
+    },
+    "/restaurants/{restaurantId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/RestaurantMember" },
+      "description": "Authorized staff and manager memberships per restaurant tenant"
+    },
+    "/restaurants/{restaurantId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Tenant-scoped inventory products"
+    },
+    "/restaurants/{restaurantId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Tenant-scoped operational tasks"
+    },
+    "/restaurants/{restaurantId}/deliveries/{deliveryId}": {
+      "schema": { "$ref": "#/entities/Delivery" },
+      "description": "Tenant-scoped supplier delivery orders"
+    },
+    "/restaurants/{restaurantId}/waste/{wasteId}": {
+      "schema": { "$ref": "#/entities/WasteRecord" },
+      "description": "Tenant-scoped food waste and loss logs"
+    },
+    "/restaurants/{restaurantId}/movements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Tenant-scoped immutable stock movement ledger"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles with restaurant tenant associations"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Direct product collection partitioned by ownerId and restaurantId"
+    },
+    "/movements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Direct immutable stock movements partitioned by ownerId and restaurantId"
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Direct operational tasks partitioned by ownerId and restaurantId"
+    },
+    "/deliveries/{deliveryId}": {
+      "schema": { "$ref": "#/entities/Delivery" },
+      "description": "Direct deliveries partitioned by ownerId and restaurantId"
+    },
+    "/waste/{wasteId}": {
+      "schema": { "$ref": "#/entities/WasteRecord" },
+      "description": "Direct immutable waste records partitioned by ownerId and restaurantId"
+    }
+  }
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ESTOKIO - Relatórios &amp; Análise de Custos</title>
+<!-- Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#b3c5ff",
+            "surface-tint": "#0054d8",
+            "surface-container": "#e9edff",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface": "#f9f9ff",
+            "surface-bright": "#f9f9ff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#bfc7d4",
+            "secondary-fixed-dim": "#b5c8e8",
+            "primary": "#0052d6",
+            "on-secondary-container": "#4f627e",
+            "primary-fixed": "#dbe1ff",
+            "surface-container-low": "#f1f3ff",
+            "error-container": "#ffdad6",
+            "on-surface": "#121b2e",
+            "surface-dim": "#d1daf4",
+            "outline": "#737687",
+            "inverse-primary": "#b3c5ff",
+            "on-tertiary-fixed": "#141c25",
+            "secondary": "#4d5f7b",
+            "on-secondary-fixed-variant": "#354862",
+            "surface-variant": "#d9e2fc",
+            "tertiary-fixed": "#dbe3f0",
+            "inverse-surface": "#273044",
+            "tertiary-container": "#6e7681",
+            "on-primary-fixed": "#00174a",
+            "surface-container-highest": "#d9e2fc",
+            "surface-container-high": "#e1e8ff",
+            "on-primary-container": "#fffeff",
+            "secondary-fixed": "#d4e3ff",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#424655",
+            "tertiary": "#555e68",
+            "secondary-container": "#cbdeff",
+            "on-tertiary-fixed-variant": "#3f4752",
+            "inverse-on-surface": "#edf0ff",
+            "primary-container": "#246bfd",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#003ea6",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#fffdff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f9f9ff",
+            "on-background": "#121b2e",
+            "on-secondary-fixed": "#071c35",
+            "outline-variant": "#c2c6d8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.25rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "gutter": "1rem",
+            "margin-desktop": "2rem",
+            "space-xl": "1.75rem",
+            "space-xs": "0.25rem",
+            "gutter-desktop": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "metric-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "metric-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "badge": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+            "headline-sm": ["17px", {"lineHeight": "22px", "fontWeight": "600"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "metric-lg": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-md": ["20px", {"lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "display": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-lg": ["15px", {"lineHeight": "22px", "fontWeight": "400"}],
+            "metric-md": ["19px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "headline-lg-mobile": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "label-md": ["13px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+            "badge": ["10px", {"lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .shadow-ambient {
+      box-shadow: 0 2px 8px -2px rgba(16, 36, 61, 0.04), 0 1px 2px 0 rgba(16, 36, 61, 0.02);
+    }
+    .shadow-floating {
+      box-shadow: 0 10px 24px -4px rgba(16, 36, 61, 0.08), 0 2px 6px -1px rgba(16, 36, 61, 0.03);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col justify-between selection:bg-primary selection:text-on-primary font-body-md text-body-md pb-24">
+<!-- TOP BAR (Shared Component Anchor) -->
+<header class="bg-surface sticky top-0 z-40 w-full px-space-md py-space-sm h-14 border-b border-outline-variant flex justify-between items-center transition-colors">
+<div class="flex items-center gap-2">
+<button aria-label="Voltar" class="w-9 h-9 flex items-center justify-center rounded-xl text-on-surface hover:bg-surface-container-high transition-colors active:scale-95 duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-on-surface font-bold tracking-tight">
+        Relatórios
+      </h1>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Filtro rápido" class="w-9 h-9 flex items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+<button aria-label="Mais opções" class="w-9 h-9 flex items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</header>
+<!-- MAIN VIEWPORT CONTAINER -->
+<main class="w-full max-w-md mx-auto px-margin pt-4 space-y-4 flex-grow">
+<!-- TIMEFRAME PILL SELECTOR -->
+<section aria-label="Intervalo de Tempo" class="bg-surface-container-high p-1 rounded-xl flex items-center justify-between gap-1 shadow-inner">
+<button class="flex-1 py-1.5 px-3 rounded-lg text-label-md font-label-md font-semibold text-center bg-surface-container-lowest text-primary shadow-sm transition-all" type="button">
+        7 dias
+      </button>
+<button class="flex-1 py-1.5 px-3 rounded-lg text-label-md font-label-md font-medium text-center text-tertiary hover:text-on-surface transition-colors" type="button">
+        30 dias
+      </button>
+<button class="flex-1 py-1.5 px-3 rounded-lg text-label-md font-label-md font-medium text-center text-tertiary hover:text-on-surface transition-colors" type="button">
+        90 dias
+      </button>
+</section>
+<!-- METRIC CARD: VALOR DO STOCK & TIME SERIES CHART -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-ambient">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-label-sm font-label-sm text-tertiary tracking-wide uppercase">Valor do stock</span>
+<div class="flex items-baseline gap-2 mt-0.5">
+<h2 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">124.480 MT</h2>
+<span class="inline-flex items-center gap-0.5 text-badge font-badge bg-[#169B70]/10 text-[#169B70] px-2 py-0.5 rounded-full font-bold">
+<span class="material-symbols-outlined text-[13px] leading-none">arrow_upward</span>
+              +12% vs. ant.
+            </span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+</div>
+<!-- Sparkline / Trend Graph Area -->
+<div class="mt-4 pt-2 relative">
+<div class="flex justify-between items-center text-badge font-badge text-tertiary-container mb-1">
+<span>160k</span>
+<span>Evolução diária (MT)</span>
+</div>
+<div class="w-full h-28 relative">
+<!-- Baseline and subtle grid lines -->
+<svg class="w-full h-full overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 320 90">
+<defs>
+<lineargradient id="stockGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#246BFD" stop-opacity="0.22"></stop>
+<stop offset="100%" stop-color="#246BFD" stop-opacity="0.00"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal guidelines -->
+<line stroke="#E7ECF3" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="320" y1="15" y2="15"></line>
+<line stroke="#E7ECF3" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="320" y1="48" y2="48"></line>
+<line stroke="#E7ECF3" stroke-width="1" x1="0" x2="320" y1="80" y2="80"></line>
+<!-- Area Fill -->
+<path d="M 0,62 Q 40,40 80,50 T 160,35 T 240,48 T 320,18 L 320,85 L 0,85 Z" fill="url(#stockGradient)"></path>
+<!-- Primary Stock Curve -->
+<path d="M 0,62 Q 40,40 80,50 T 160,35 T 240,48 T 320,18" fill="none" stroke="#246BFD" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Highlight Peak Dot -->
+<circle cx="320" cy="18" fill="#246BFD" r="4.5" stroke="#FFFFFF" stroke-width="2"></circle>
+<circle cx="160" cy="35" fill="#246BFD" r="3"></circle>
+</svg>
+</div>
+<!-- Date Range Axis -->
+<div class="flex justify-between items-center text-label-sm font-label-sm text-tertiary mt-2 pt-1 border-t border-surface-container">
+<span>29 Jun</span>
+<span>01 Jul</span>
+<span>03 Jul</span>
+<span class="font-bold text-primary">Hoje (05)</span>
+</div>
+</div>
+</section>
+<!-- EXPENSE BREAKDOWN: CUSTOS POR CATEGORIA (DONUT CHART) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-ambient">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Custos por categoria</h3>
+<span class="text-badge font-badge text-tertiary bg-surface-container px-2 py-0.5 rounded-full">Total Mensal</span>
+</div>
+<div class="flex items-center justify-between gap-4 py-2">
+<!-- SVG Donut Chart with Centered Metric -->
+<div class="relative w-36 h-36 flex-shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90 transform" viewbox="0 0 100 100">
+<!-- Background Ring -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#E9EDFF" stroke-width="13"></circle>
+<!-- Segment 1: Carnes 32% (stroke-dasharray: 76.4 238.7) -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#10243D" stroke-dasharray="76.4 238.7" stroke-dashoffset="0" stroke-linecap="round" stroke-width="13"></circle>
+<!-- Segment 2: Bebidas 18% (43 238.7) -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#246BFD" stroke-dasharray="43 238.7" stroke-dashoffset="-79.4" stroke-linecap="round" stroke-width="13"></circle>
+<!-- Segment 3: Legumes 15% (35.8 238.7) -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#F2A93B" stroke-dasharray="35.8 238.7" stroke-dashoffset="-124.4" stroke-linecap="round" stroke-width="13"></circle>
+<!-- Segment 4: Laticínios 12% (28.6 238.7) -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#53C7BB" stroke-dasharray="28.6 238.7" stroke-dashoffset="-162.2" stroke-linecap="round" stroke-width="13"></circle>
+<!-- Segment 5: Outros 23% (54.9 238.7) -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#BFC7D4" stroke-dasharray="54.9 238.7" stroke-dashoffset="-192.8" stroke-linecap="round" stroke-width="13"></circle>
+</svg>
+<!-- Inner Label Container -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-label-sm font-label-sm font-bold text-on-surface leading-tight">124.480</span>
+<span class="text-[9px] font-bold text-tertiary leading-none">MT Total</span>
+</div>
+</div>
+<!-- Categorical Breakdown Legend -->
+<div class="flex-grow space-y-2">
+<!-- Carnes -->
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#10243D]"></span>
+<span class="text-on-surface font-medium">Carnes</span>
+</div>
+<span class="font-bold text-on-surface">32%</span>
+</div>
+<!-- Bebidas -->
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="text-on-surface font-medium">Bebidas</span>
+</div>
+<span class="font-bold text-on-surface">18%</span>
+</div>
+<!-- Legumes -->
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#F2A93B]"></span>
+<span class="text-on-surface font-medium">Legumes</span>
+</div>
+<span class="font-bold text-on-surface">15%</span>
+</div>
+<!-- Laticínios -->
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#53C7BB]"></span>
+<span class="text-on-surface font-medium">Laticínios</span>
+</div>
+<span class="font-bold text-on-surface">12%</span>
+</div>
+<!-- Outros -->
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="text-on-surface font-medium">Outros</span>
+</div>
+<span class="font-bold text-on-surface">23%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- JARVIS AI INSIGHT / ASSISTANT TEASER -->
+<section class="bg-[#10243D] text-on-primary rounded-xl p-space-md shadow-floating relative overflow-hidden">
+<div class="relative z-10 flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-[#246BFD]/25 border border-[#246BFD]/40 flex items-center justify-center text-[#246BFD] flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm font-bold text-primary-fixed uppercase tracking-wider">JARVIS Assistant</span>
+<span class="text-[10px] bg-white/10 text-white/80 px-1.5 py-0.5 rounded">Previsão</span>
+</div>
+<p class="text-body-sm font-body-sm text-surface-container mt-1">
+            O consumo de <strong>Carnes</strong> aumentou 14% esta semana. Recomenda-se antecipar a encomenda de <strong>Frango</strong> até quinta-feira.
+          </p>
+<button class="mt-3 inline-flex items-center gap-1.5 text-label-sm font-label-sm font-bold text-primary-fixed bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-lg transition-colors active:scale-95 duration-150" type="button">
+<span>Perguntar ao JARVIS</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Subtle Ambient Decorative Light -->
+<div class="absolute -right-8 -bottom-8 w-28 h-28 bg-[#246BFD]/20 rounded-full blur-2xl pointer-events-none"></div>
+</section>
+</main>
+<!-- BOTTOM NAVIGATION BAR (Shared Component Anchor) -->
+<!-- Active Destination: "Relatórios" (Index 3) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-xs h-16 border-t border-outline-variant bg-surface-container-lowest shadow-md">
+<!-- Item 0: Início -->
+<a class="flex flex-col items-center justify-center text-tertiary font-medium hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="text-badge font-badge mt-0.5">Início</span>
+</a>
+<!-- Item 1: Stock -->
+<a class="flex flex-col items-center justify-center text-tertiary font-medium hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+<span class="text-badge font-badge mt-0.5">Stock</span>
+</a>
+<!-- Item 2: Tarefas -->
+<a class="flex flex-col items-center justify-center text-tertiary font-medium hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">checklist</span>
+<span class="text-badge font-badge mt-0.5">Tarefas</span>
+</a>
+<!-- Item 3: Relatórios (ACTIVE) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold active:scale-95 duration-150 relative" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="text-badge font-badge mt-0.5">Relatórios</span>
+<span class="w-1 h-1 bg-primary rounded-full absolute -bottom-1"></span>
+</a>
+<!-- Item 4: Mais -->
+<a class="flex flex-col items-center justify-center text-tertiary font-medium hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">more_horiz</span>
+<span class="text-badge font-badge mt-0.5">Mais</span>
+</a>
+</nav>
+</body></html>

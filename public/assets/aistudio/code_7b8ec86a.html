@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+
+<html lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ESTOKIO — Gestão de Inventário &amp; Controlo Operacional</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#555e68",
+            "secondary": "#4d5f7b",
+            "on-surface-variant": "#424655",
+            "secondary-fixed": "#d4e3ff",
+            "on-secondary": "#ffffff",
+            "on-background": "#121b2e",
+            "surface-bright": "#f9f9ff",
+            "inverse-surface": "#273044",
+            "on-tertiary-fixed": "#141c25",
+            "error-container": "#ffdad6",
+            "on-primary-container": "#fffeff",
+            "surface-dim": "#d1daf4",
+            "on-primary": "#ffffff",
+            "inverse-on-surface": "#edf0ff",
+            "on-primary-fixed-variant": "#003ea6",
+            "surface-container": "#e9edff",
+            "primary-fixed": "#dbe1ff",
+            "on-tertiary": "#ffffff",
+            "on-secondary-container": "#4f627e",
+            "surface-container-highest": "#d9e2fc",
+            "tertiary-fixed-dim": "#bfc7d4",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#071c35",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f1f3ff",
+            "outline": "#737687",
+            "on-tertiary-fixed-variant": "#3f4752",
+            "on-tertiary-container": "#fffdff",
+            "surface-container-high": "#e1e8ff",
+            "outline-variant": "#c2c6d8",
+            "background": "#f9f9ff",
+            "primary": "#0052d6",
+            "tertiary-fixed": "#dbe3f0",
+            "on-primary-fixed": "#00174a",
+            "primary-fixed-dim": "#b3c5ff",
+            "on-secondary-fixed-variant": "#354862",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#b5c8e8",
+            "tertiary-container": "#6e7681",
+            "surface-tint": "#0054d8",
+            "on-surface": "#121b2e",
+            "inverse-primary": "#b3c5ff",
+            "secondary-container": "#cbdeff",
+            "surface": "#f9f9ff",
+            "on-error-container": "#93000a",
+            "primary-container": "#246bfd",
+            "surface-variant": "#d9e2fc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "1.75rem",
+            "space-sm": "0.5rem",
+            "gutter-desktop": "1.5rem",
+            "margin": "1rem",
+            "space-lg": "1.25rem",
+            "gutter": "1rem",
+            "margin-desktop": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "metric-lg": ["Plus Jakarta Sans"],
+            "badge": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "metric-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+            "headline-sm": ["17px", {"lineHeight": "22px", "fontWeight": "600"}],
+            "metric-lg": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "badge": ["10px", {"lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700"}],
+            "headline-lg": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+            "headline-lg-mobile": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "metric-md": ["19px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "headline-md": ["20px", {"lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "body-lg": ["15px", {"lineHeight": "22px", "fontWeight": "400"}],
+            "display": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "label-md": ["13px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f3ff;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #c2c6d8;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-hidden h-screen flex flex-col md:flex-row">
+<!-- Mobile TopAppBar Anchor (JSON Specs: type=small, leading_icon=arrow_back, trailing_icon=more_vert) -->
+<header class="md:hidden flex justify-between items-center w-full px-space-md py-space-sm h-14 bg-surface border-b border-outline-variant shrink-0">
+<div class="flex items-center space-x-2">
+<button class="p-1 rounded-lg text-primary hover:bg-surface-container-high transition-colors active:scale-95 duration-150 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">Detalhes do produto</span>
+</div>
+<button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-150 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</header>
+<!-- Left Sidebar (Desktop / Tablet Navigation Shell) -->
+<aside class="hidden md:flex flex-col w-64 bg-inverse-surface text-inverse-on-surface shrink-0 h-full border-r border-outline-variant/20 select-none">
+<!-- Brand Anchor -->
+<div class="h-16 flex items-center px-6 gap-3 border-b border-white/10">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-white shadow-md">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-white block leading-none">ESTOKIO</span>
+<span class="text-[9px] uppercase tracking-wider text-inverse-primary/80 font-semibold block mt-0.5">Control Room</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 py-4 px-3 space-y-1 overflow-y-auto custom-scrollbar">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-tertiary-fixed-dim hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim group-hover:text-white">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Active: Inventário -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md bg-primary-container text-white shadow-sm font-semibold transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span>Inventário</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-tertiary-fixed-dim hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim group-hover:text-white">shopping_cart</span>
+<span>Compras</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-tertiary-fixed-dim hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim group-hover:text-white">local_shipping</span>
+<span>Receções</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-tertiary-fixed-dim hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim group-hover:text-white">sync_alt</span>
+<span>Transferências</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-tertiary-fixed-dim hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim group-hover:text-white">delete_outline</span>
+<span>Desperdício</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-tertiary-fixed-dim hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim group-hover:text-white">checklist</span>
+<span>Tarefas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-tertiary-fixed-dim hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim group-hover:text-white">analytics</span>
+<span>Relatórios</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-tertiary-fixed-dim hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim group-hover:text-white">storefront</span>
+<span>Fornecedores</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-tertiary-fixed-dim hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim group-hover:text-white">settings</span>
+<span>Definições</span>
+</a>
+</nav>
+<!-- Pro Plan Mini Card -->
+<div class="p-3 m-3 bg-white/5 rounded-xl border border-white/10">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-md text-label-md font-semibold text-white">Plano Pro</span>
+<span class="text-[10px] bg-primary-container/30 text-inverse-primary px-1.5 py-0.5 rounded-full font-bold">Activo</span>
+</div>
+<p class="font-body-sm text-body-sm text-tertiary-fixed-dim mb-3">Restaurante Central • Expira em 28 dias</p>
+<button class="w-full py-1.5 rounded-lg bg-primary-container hover:bg-primary text-white font-label-sm text-label-sm font-semibold transition-all">
+        Gerir plano
+      </button>
+</div>
+</aside>
+<!-- Main Viewport Canvas -->
+<main class="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-background">
+<!-- Top System Bar -->
+<header class="h-16 px-6 bg-surface-container-lowest border-b border-outline-variant/40 flex items-center justify-between shrink-0 shadow-sm">
+<!-- Global Search -->
+<div class="relative w-80 md:w-96">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-tertiary text-[18px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface rounded-xl border border-outline-variant/60 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all placeholder:text-tertiary/70" placeholder="Pesquisar produtos, fornecedores, tarefas..." type="text"/>
+</div>
+<!-- Header Right Utilities & Profile Anchor -->
+<div class="flex items-center gap-4">
+<!-- Location Selector -->
+<div class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-surface-container-low rounded-xl border border-outline-variant/50 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">store</span>
+<span class="font-label-md text-label-md font-semibold">Restaurante Central</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">expand_more</span>
+</div>
+<button class="p-2 rounded-xl text-secondary hover:bg-surface-container transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-white"></span>
+</button>
+<div class="h-6 w-px bg-outline-variant/40 hidden sm:block"></div>
+<!-- User Profile Pill -->
+<div class="flex items-center gap-2.5 pl-1">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-sm ring-2 ring-white overflow-hidden">
+<span class="material-symbols-outlined text-[24px]">account_circle</span>
+</div>
+<div class="hidden lg:block text-left">
+<div class="font-label-md text-label-md font-bold text-on-surface leading-tight">Chef Rafael</div>
+<div class="font-body-sm text-body-sm text-tertiary leading-none">Proprietário</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace Content (Divided into Table & Quick Detail Inspector) -->
+<div class="flex-1 flex overflow-hidden p-4 md:p-6 gap-6">
+<!-- Primary Column: Data Table & Filters -->
+<section class="flex-1 flex flex-col min-w-0 bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-sm overflow-hidden">
+<!-- Section Header & Filter Tabs -->
+<div class="p-5 border-b border-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">Inventário</h1>
+<p class="font-body-sm text-body-sm text-tertiary mt-0.5">Controlo de existências, stock mínimo e estado de conservação</p>
+</div>
+<!-- Space Selector Pills -->
+<div class="inline-flex p-1 bg-surface-container-low rounded-xl border border-outline-variant/40 self-start sm:self-auto">
+<button class="px-4 py-1.5 rounded-lg font-label-md text-label-md text-tertiary hover:text-on-surface transition-all">Bar</button>
+<button class="px-4 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-white shadow-sm font-semibold transition-all">Cozinha</button>
+<button class="px-4 py-1.5 rounded-lg font-label-md text-label-md text-tertiary hover:text-on-surface transition-all">Armazém</button>
+</div>
+</div>
+<!-- Table Toolbar -->
+<div class="px-5 py-3.5 bg-surface/50 border-b border-outline-variant/30 flex items-center justify-between gap-4">
+<div class="relative flex-1 max-w-sm">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-tertiary text-[18px]">filter_list</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-container-lowest rounded-xl border border-outline-variant/60 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container placeholder:text-tertiary" placeholder="Pesquisar produtos..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-outline-variant/60 bg-surface-container-lowest hover:bg-surface-container-low font-label-md text-label-md font-semibold text-secondary transition-all">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Filtros</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary-container hover:bg-primary text-white font-label-md text-label-md font-semibold shadow-sm transition-all">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span class="hidden sm:inline">Adicionar</span>
+</button>
+</div>
+</div>
+<!-- Dense Inventory Table Container -->
+<div class="flex-1 overflow-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-low border-b border-outline-variant/40 text-on-surface-variant font-label-md text-label-md">
+<tr>
+<th class="py-3 px-5 font-semibold">Produto</th>
+<th class="py-3 px-4 font-semibold">Stock</th>
+<th class="py-3 px-4 font-semibold">Mín.</th>
+<th class="py-3 px-4 font-semibold">Validade</th>
+<th class="py-3 px-5 font-semibold">Status</th>
+<th class="py-3 px-4 text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 font-body-md text-body-md text-on-surface">
+<!-- Row 1: Tomate (Selected State) -->
+<tr class="bg-primary/5 border-l-4 border-primary-container hover:bg-primary/10 transition-colors cursor-pointer group">
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-xl object-cover border border-outline-variant/40 shadow-xs shrink-0" data-alt="Close up fresh red ripe tomatoes with green vines arranged on a stainless steel commercial kitchen prep surface, bright crisp studio lighting with subtle reflections and clean vibrant corporate culinary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV4nQgFg4R5gMPy6Po1sM6V8LF6SfFm_JvhH5hTN3r0pfrDRPkV5kxeK4uouZ74GCBIgQ29Rig2yOmZsoz7kiLzOYDvx3l4u9aMij5wQoCZpMyY5sNSBh10SO0qFsN7tQQjdwSbCoeO3MG1Cbjk4CYKKj4O5bxYNs8AsGta2Mle0M02ZXSON1X7DNmerb5heKqfkGg8eXsBd7mXCBJMMfovfid_4_QPL21IuKS9Qgx"/>
+<div>
+<div class="font-bold text-on-surface group-hover:text-primary transition-colors">Tomate</div>
+<div class="font-body-sm text-body-sm text-tertiary">Legumes</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-bold text-on-surface">12,5 kg</td>
+<td class="py-3.5 px-4 text-tertiary">5 kg</td>
+<td class="py-3.5 px-4 text-tertiary">12/05/2025</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-badge font-badge bg-[#169B70]/10 text-[#169B70] font-bold">
+                    Normal
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="material-symbols-outlined text-primary text-[18px]">chevron_right</span>
+</td>
+</tr>
+<!-- Row 2: Frango -->
+<tr class="hover:bg-surface-container-low/60 transition-colors cursor-pointer">
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-xl object-cover border border-outline-variant/40 shadow-xs shrink-0" data-alt="Vacuum packed fresh chicken breast meat cuts ready for commercial restaurant kitchen storage, presented under cold crisp fluorescent lighting on clean white tray." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYAYqMjBXqbuw4Wtu5OjvMEeY4IsP-Yvn_9UqT1ohkJYpby_3LuwAbh_lQjvAWW-lciADhoo9iqwq0SW2ONY0oCmu6yPKotjURbtwM8GM1vlwis5nKbCYF6ZInl-9XKL3F4xywmInctiwmPVIeVkuhEI7iV14aWhxF7pRNuWahGz81ezYUw1ivvyWL_XUz_tZoNBcDHi8aHuLtypAvQwuQnrJG5u6quKS6MCMiK4o4"/>
+<div>
+<div class="font-bold text-on-surface">Frango</div>
+<div class="font-body-sm text-body-sm text-tertiary">Carnes</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-bold text-error">2,4 kg</td>
+<td class="py-3.5 px-4 text-tertiary">5 kg</td>
+<td class="py-3.5 px-4 text-error font-medium">08/05/2025</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-badge font-badge bg-error/10 text-error font-bold">
+                    Crítico
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</td>
+</tr>
+<!-- Row 3: Alface -->
+<tr class="hover:bg-surface-container-low/60 transition-colors cursor-pointer">
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-xl object-cover border border-outline-variant/40 shadow-xs shrink-0" data-alt="Fresh crisp green lettuce heads stacked neatly in a plastic container in a modern industrial restaurant walk-in refrigerator, sharp focus with high contrast clean lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrGlVeOo2paHtT7yOTDlVH1-rqGD4Qn7i8IQWOJnj7LDKmUaGpeEM23qqp6XEVQVzxFf1HvtK7-zQlHru53qWvhWlJrXR4emOLCvk3xrcs2MfDa5Wk1NGburLw-rTjSa7KwO2Fc20FbXKZ6Roc-LlmrpbpeJhXeirBd0KrzdnYjS9Vg6kT1ZqoJkl34SgOMqJeOH17I3o0r3wdIfWj6ZL8StHGkUo2merWjCbtxikT"/>
+<div>
+<div class="font-bold text-on-surface">Alface</div>
+<div class="font-body-sm text-body-sm text-tertiary">Hortaliças</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-bold text-[#C9821E]">3 un</td>
+<td class="py-3.5 px-4 text-tertiary">5 un</td>
+<td class="py-3.5 px-4 text-tertiary">10/05/2025</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-badge font-badge bg-[#F2A93B]/15 text-[#C9821E] font-bold">
+                    Atenção
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</td>
+</tr>
+<!-- Row 4: Cebola -->
+<tr class="hover:bg-surface-container-low/60 transition-colors cursor-pointer">
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-xl object-cover border border-outline-variant/40 shadow-xs shrink-0" data-alt="Golden brown fresh dry onions in a burlap sack in a bright clean commercial storage pantry with white tile walls and soft daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLtxAp6dztRqdAaRhJ4ntKlvE0Py7KJPYIuS-wjj01qdDS-5fDkz_pPWxdwBSYgsk3Ul3ix_gYQAYx9PlQxOHJFW4r3LiF4U2tkCdT0pAUQRunr0asQkolxZtXgoT31VjtbFawPu-xWQU2ox3QRHMtQ_tEJxFp7TOpQ_pk08gC9IR3TJoNVXKijHZw5KboJnkCQfpan6DQojVAKDuMIxtLgUFIJCH6ddPd4I2oQmoE"/>
+<div>
+<div class="font-bold text-on-surface">Cebola</div>
+<div class="font-body-sm text-body-sm text-tertiary">Legumes</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-bold text-on-surface">8 kg</td>
+<td class="py-3.5 px-4 text-tertiary">5 kg</td>
+<td class="py-3.5 px-4 text-tertiary">-</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-badge font-badge bg-[#169B70]/10 text-[#169B70] font-bold">
+                    Normal
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</td>
+</tr>
+<!-- Row 5: Arroz -->
+<tr class="hover:bg-surface-container-low/60 transition-colors cursor-pointer">
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-xl object-cover border border-outline-variant/40 shadow-xs shrink-0" data-alt="Sealed bulk dry white grain rice bag on clean wooden shelf in professional dry pantry, bright even exposure and minimal aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1GzZxONMT6g6GwINYcetJTkEdtHKcdClmjPDVpSgAaIVYEp4rYOb1ecb4dpsSaj_GX9IkWKkWDuzzAtvTlXqLwegybax7W7ph6GcrIOV9SoMHGB6nicXYyS3AnNJUe1r1YFcDl-6AyveVdqAHLqqz4_IPsheWkJEgo6UEvzmGUvz-0Nsm9ZuMCq8b76AAg0HY_vWSu7e4fw30Bm6qeaVtzjjohyzlYBR-gy0gxVYB"/>
+<div>
+<div class="font-bold text-on-surface">Arroz</div>
+<div class="font-body-sm text-body-sm text-tertiary">Mercearia Seca</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-bold text-on-surface">15 kg</td>
+<td class="py-3.5 px-4 text-tertiary">10 kg</td>
+<td class="py-3.5 px-4 text-tertiary">-</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-badge font-badge bg-[#169B70]/10 text-[#169B70] font-bold">
+                    Normal
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</td>
+</tr>
+<!-- Row 6: Azeite -->
+<tr class="hover:bg-surface-container-low/60 transition-colors cursor-pointer">
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-xl object-cover border border-outline-variant/40 shadow-xs shrink-0" data-alt="Dark green glass bottles of premium extra virgin olive oil aligned on sleek kitchen restaurant shelf, warm soft rim lighting and crisp reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABQUmwUKRwyWjDiLbLCfrvOmoPlbmKineFJT40OXDXvrjhfZKQUySrmoKcpDmVPGLj0KF34FxKCINq7ZiDec4kyoPqRlMw8aGn0-ZonCeP2geTOwFUZ0p42k1eG-BO5q0JRtlLWfNTWTeFtfCZT_Pa9rbPNUmYoW72_RinO8WVNmiKUgLEQtcTid9qIZwwMPVFi8icsE44Pd81teDwKVk863DmZgQlwY9UAhQjvfO8"/>
+<div>
+<div class="font-bold text-on-surface">Azeite</div>
+<div class="font-body-sm text-body-sm text-tertiary">Óleos &amp; Condimentos</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-bold text-on-surface">5 un</td>
+<td class="py-3.5 px-4 text-tertiary">5 un</td>
+<td class="py-3.5 px-4 text-tertiary">-</td>
+<td class="py-3.5 px-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-badge font-badge bg-[#169B70]/10 text-[#169B70] font-bold">
+                    Normal
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Pagination / Summary -->
+<div class="p-3.5 px-5 border-t border-outline-variant/30 bg-surface/30 flex items-center justify-between text-body-sm font-body-sm text-tertiary">
+<span>A mostrar 6 de 48 itens</span>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded hover:bg-surface-container text-tertiary disabled:opacity-40" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<span class="px-2 font-semibold text-primary">1</span>
+<span class="px-2 hover:text-on-surface cursor-pointer">2</span>
+<span class="px-2 hover:text-on-surface cursor-pointer">3</span>
+<button class="p-1 rounded hover:bg-surface-container text-tertiary">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Secondary Column: Right Quick-Detail Inspector Panel (Item: Tomate) -->
+<aside class="w-80 lg:w-96 flex flex-col bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-sm shrink-0 overflow-y-auto custom-scrollbar p-5">
+<!-- Header & Action -->
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant/20 mb-4">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Detalhes do produto</span>
+<button class="p-1 rounded-lg text-tertiary hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- High-res Thumbnail & Basic Info -->
+<div class="relative w-full h-44 rounded-2xl overflow-hidden mb-4 border border-outline-variant/30 shadow-xs">
+<img class="w-full h-full object-cover" data-alt="A macro studio portrait of freshly picked vibrant red vine tomatoes with green calyx leaves, resting on a clean brushed metal plate under bright directional photographic light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoKdeQBuOZhdkHjccz644lPO4sx1wpNvYWnNeAmMQ2BEVvvuOZ244uVZefJotNDDo5vROIeNKTGZ2qDhxcQORKa0SmUqEPrWW2xdkIkyzyBI7UDmzKidgZmAJrnXCAMHHs1IFaIPwZ6c79PuejIAEm8ScEKG_hrilYh00pvVhIyEsKJ-gO8JX6I2NUdID7haFgYoREW-bUQZssL-FGXbEZQd6FpuN7l3jripb6AcTb"/>
+<div class="absolute top-3 right-3 bg-surface-container-lowest/90 backdrop-blur-md px-2.5 py-1 rounded-full text-badge font-badge font-bold text-[#169B70] shadow-sm">
+            Normal
+          </div>
+</div>
+<div class="mb-4">
+<div class="flex items-baseline justify-between">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Tomate</h2>
+<span class="font-body-sm text-body-sm text-tertiary">#SKU-7729</span>
+</div>
+<span class="inline-block mt-0.5 px-2 py-0.5 bg-surface-container text-secondary font-label-sm text-label-sm rounded-md font-medium">Legumes</span>
+</div>
+<!-- Metric KPI Grid -->
+<div class="grid grid-cols-2 gap-3 mb-5">
+<div class="bg-surface-container-low p-3.5 rounded-xl border border-outline-variant/30">
+<span class="font-body-sm text-body-sm text-tertiary block mb-1">Stock atual</span>
+<span class="font-metric-lg text-metric-lg font-bold text-primary block leading-none">12,5 kg</span>
+</div>
+<div class="bg-surface-container-low p-3.5 rounded-xl border border-outline-variant/30">
+<span class="font-body-sm text-body-sm text-tertiary block mb-1">Mínimo ideal</span>
+<span class="font-metric-lg text-metric-lg font-bold text-on-surface block leading-none">5 kg</span>
+</div>
+</div>
+<!-- Quick Primary Action -->
+<button class="w-full py-3 px-4 rounded-xl bg-primary-container hover:bg-primary text-white font-label-md text-label-md font-bold shadow-sm transition-all duration-150 flex items-center justify-center gap-2 mb-6">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+<span>Ver detalhes</span>
+</button>
+<!-- Distribution by Areas / Prioridades -->
+<div class="border-t border-outline-variant/30 pt-4 mb-5">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md font-bold text-on-surface tracking-wide uppercase text-[11px]">Distribuição por áreas</span>
+<span class="text-primary font-label-sm text-label-sm cursor-pointer hover:underline">Reorganizar</span>
+</div>
+<div class="space-y-2.5">
+<!-- Cozinha -->
+<div class="flex items-center justify-between p-2.5 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Cozinha</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-on-surface">8,5 kg</span>
+</div>
+<!-- Bar -->
+<div class="flex items-center justify-between p-2.5 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">local_bar</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Bar</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-on-surface">2,0 kg</span>
+</div>
+<!-- Armazém -->
+<div class="flex items-center justify-between p-2.5 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">warehouse</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Armazém</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-on-surface">2,0 kg</span>
+</div>
+</div>
+</div>
+<!-- Fast Movement Log Snippet -->
+<div class="border-t border-outline-variant/30 pt-4">
+<span class="font-label-md text-label-md font-bold text-on-surface tracking-wide uppercase text-[11px] block mb-2.5">Última Movimentação</span>
+<div class="text-body-sm font-body-sm text-tertiary flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-[#169B70]">arrow_downward</span>
+<span>Receção fornecedor</span>
+</div>
+<span class="font-semibold text-on-surface">+10 kg (Hoje)</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Mobile Bottom Navigation Bar (Shared Components JSON Anchor) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-xs h-16 border-t border-outline-variant bg-surface-container-lowest shadow-md">
+<!-- Início -->
+<a class="flex flex-col items-center justify-center text-tertiary font-medium hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="text-badge font-badge mt-0.5">Início</span>
+</a>
+<!-- Stock (Active Destination) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-badge font-badge mt-0.5">Stock</span>
+</a>
+<!-- Tarefas -->
+<a class="flex flex-col items-center justify-center text-tertiary font-medium hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">checklist</span>
+<span class="text-badge font-badge mt-0.5">Tarefas</span>
+</a>
+<!-- Relatórios -->
+<a class="flex flex-col items-center justify-center text-tertiary font-medium hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">analytics</span>
+<span class="text-badge font-badge mt-0.5">Relatórios</span>
+</a>
+<!-- Mais -->
+<a class="flex flex-col items-center justify-center text-tertiary font-medium hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]">more_horiz</span>
+<span class="text-badge font-badge mt-0.5">Mais</span>
+</a>
+</nav>
+</body></html>

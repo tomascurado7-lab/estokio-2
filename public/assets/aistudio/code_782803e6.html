@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ESTOKIO - Detalhes do Produto</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Design System Tailwind Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#f1f3ff",
+            "surface-container": "#e9edff",
+            "primary": "#0052d6",
+            "on-tertiary-fixed-variant": "#3f4752",
+            "error": "#ba1a1a",
+            "surface-container-highest": "#d9e2fc",
+            "surface-dim": "#d1daf4",
+            "secondary-container": "#cbdeff",
+            "primary-fixed": "#dbe1ff",
+            "on-error": "#ffffff",
+            "surface": "#f9f9ff",
+            "tertiary-container": "#6e7681",
+            "on-primary-fixed-variant": "#003ea6",
+            "on-primary-container": "#fffeff",
+            "tertiary": "#555e68",
+            "error-container": "#ffdad6",
+            "outline-variant": "#c2c6d8",
+            "on-secondary": "#ffffff",
+            "background": "#f9f9ff",
+            "on-primary-fixed": "#00174a",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#071c35",
+            "on-tertiary-container": "#fffdff",
+            "on-surface-variant": "#424655",
+            "primary-container": "#246bfd",
+            "on-secondary-container": "#4f627e",
+            "inverse-primary": "#b3c5ff",
+            "on-background": "#121b2e",
+            "secondary-fixed": "#d4e3ff",
+            "on-tertiary-fixed": "#141c25",
+            "inverse-surface": "#273044",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#0054d8",
+            "secondary": "#4d5f7b",
+            "inverse-on-surface": "#edf0ff",
+            "tertiary-fixed": "#dbe3f0",
+            "on-secondary-fixed-variant": "#354862",
+            "surface-container-high": "#e1e8ff",
+            "secondary-fixed-dim": "#b5c8e8",
+            "on-primary": "#ffffff",
+            "on-surface": "#121b2e",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#d9e2fc",
+            "surface-bright": "#f9f9ff",
+            "primary-fixed-dim": "#b3c5ff",
+            "outline": "#737687",
+            "tertiary-fixed-dim": "#bfc7d4"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "1.75rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "margin-desktop": "2rem",
+            "space-lg": "1.25rem",
+            "gutter": "1rem",
+            "gutter-desktop": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "badge": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "metric-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "metric-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "badge": ["10px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-sm": ["17px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-lg": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "metric-md": ["19px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "metric-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill-icon {
+      font-variation-settings: 'FILL' 1;
+    }
+    /* Hide scrollbars smoothly */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    * {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#F5F7FB] text-on-surface antialiased flex justify-center min-h-screen">
+<!-- Mobile Viewport Container (390px base iPhone layout) -->
+<div class="w-full max-w-[390px] min-h-screen bg-[#F5F7FB] flex flex-col relative pb-24 shadow-2xl">
+<!-- TOP APP BAR (Shared Component Anchor) -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-space-md py-space-sm h-14">
+<button aria-label="Voltar" class="p-1.5 rounded-lg text-primary hover:bg-surface-container-high transition-colors active:scale-95 duration-150 flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[22px]">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface font-bold tracking-tight">
+        Detalhes do produto
+      </h1>
+<button aria-label="Mais opções" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-150 flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[22px]">more_vert</span>
+</button>
+</header>
+<!-- MAIN SCROLLABLE CONTENT CANVAS -->
+<main class="flex-1 px-space-md pt-3 pb-6 flex flex-col gap-3.5">
+<!-- 1. PRODUCT HERO CARD -->
+<section class="bg-surface-container-lowest rounded-xl p-3.5 border border-[#E7ECF3] shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)]">
+<div class="flex items-center gap-3">
+<!-- Thumbnail with Image -->
+<div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-[#E7ECF3] bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="A clean, vibrant top-view photograph of ripe red culinary vine tomatoes in a white restaurant prep tray. Professional studio lighting with crisp commercial kitchen clarity, rich organic red and natural garden green tones, set against a pristine, high-end hospitality environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1wg_6LgGxLgvehIwI-wJBJbq_STZWRs8GlyKnwVQwNYV-8rXH6K0EaF6VtWYBcgdeEC47Vdvz2e7zJEoVIeQqvkiHnTSltxJQQF10mKk9vEFbk8wgku66af4g2bZhwEsTbh5ttZ_dbrgctNCpE0MCTemaWU4uQcLOWUEIXVx9pCbPIyJcZrfZNwaRVzSDsSbCe8D6w6MvDSvb_kuphAjXIDnYzzb3_OsEAAcguUtV"/>
+</div>
+<!-- Identity Details -->
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface leading-tight">Tomate</h2>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-body-sm font-body-sm text-tertiary">Legumes</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<div class="flex items-center text-body-sm font-body-sm text-tertiary gap-0.5">
+<span class="material-symbols-outlined text-[14px] text-tertiary">restaurant</span>
+<span>Cozinha</span>
+</div>
+</div>
+</div>
+<!-- Quick Edit Icon Button -->
+<button class="p-1.5 text-tertiary hover:text-primary rounded-lg hover:bg-surface-container transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<!-- Status Badge -->
+<div class="mt-2 flex items-center">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#FDE8E8] text-[#E64B4B] text-badge font-badge uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-[#E64B4B] animate-pulse"></span>
+                Stock crítico
+              </span>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. STOCK OVERVIEW CARD ("Stock disponível") -->
+<section class="bg-surface-container-lowest rounded-xl p-4 border border-[#E7ECF3] shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-label-md font-label-md text-tertiary block">Stock disponível</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="text-display font-display text-on-surface font-extrabold tracking-tight">3,2</span>
+<span class="text-headline-sm font-headline-sm text-tertiary">kg</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-body-sm font-body-sm text-tertiary block">Mínimo: 8,0 kg</span>
+<div class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-[#FDE8E8] text-[#E64B4B] text-badge font-badge">
+<span class="material-symbols-outlined text-[12px]">trending_down</span>
+<span>4,8 kg abaixo do mínimo</span>
+</div>
+</div>
+</div>
+<!-- Stock Level Indicator Bar -->
+<div class="w-full mt-1">
+<div class="w-full h-2.5 bg-[#F1F3F9] rounded-full overflow-hidden flex">
+<!-- 3.2 kg out of 8.0 kg = 40% -->
+<div class="h-full bg-[#E64B4B] rounded-full transition-all duration-500 ease-out" style="width: 40%;"></div>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm text-tertiary mt-1">
+<span>40% do nível recomendado</span>
+<span>Meta: 8,0 kg</span>
+</div>
+</div>
+<!-- Reposition Notice Banner -->
+<div class="flex items-center gap-2 p-2.5 rounded-lg bg-[#FFF5F5] border border-[#FCDAD7] text-[#C53030]">
+<span class="material-symbols-outlined text-[18px] text-[#E64B4B] shrink-0">warning</span>
+<p class="text-body-sm font-body-sm font-medium">É necessário repor este produto com urgência.</p>
+</div>
+</section>
+<!-- 3. PRIMARY & SECONDARY ACTIONS -->
+<section class="flex flex-col gap-2">
+<!-- Main Primary CTA: Electric Blue #246BFD -->
+<button class="w-full h-12 bg-primary-container hover:bg-[#1C5ADB] active:scale-[0.98] transition-all duration-150 text-on-primary-container rounded-xl font-label-md text-body-lg font-semibold flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(36,107,253,0.30)]">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+<span>Criar pedido de compra</span>
+</button>
+<!-- Secondary Compact Split Actions -->
+<div class="grid grid-cols-2 gap-2">
+<button class="h-10 bg-surface-container-lowest hover:bg-surface-container-low border border-[#E7ECF3] active:scale-[0.98] transition-all rounded-xl text-on-surface text-label-md font-label-md flex items-center justify-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">edit_calendar</span>
+<span>Contar stock</span>
+</button>
+<button class="h-10 bg-surface-container-lowest hover:bg-surface-container-low border border-[#E7ECF3] active:scale-[0.98] transition-all rounded-xl text-on-surface text-label-md font-label-md flex items-center justify-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">swap_horiz</span>
+<span>Transferir</span>
+</button>
+</div>
+</section>
+<!-- 4. SEGMENTED TAB SELECTOR -->
+<div class="w-full bg-[#F0F3F8] p-1 rounded-xl flex items-center gap-1">
+<button class="flex-1 py-1.5 text-center rounded-lg bg-primary-container text-on-primary-container text-label-md font-label-md shadow-sm transition-all">
+          Resumo
+        </button>
+<button class="flex-1 py-1.5 text-center rounded-lg text-tertiary hover:text-on-surface text-label-md font-label-md transition-all">
+          Lotes
+        </button>
+<button class="flex-1 py-1.5 text-center rounded-lg text-tertiary hover:text-on-surface text-label-md font-label-md transition-all">
+          Movimentos
+        </button>
+</div>
+<!-- 5. PRODUCT INFORMATION GRID CARD -->
+<section class="bg-surface-container-lowest rounded-xl p-4 border border-[#E7ECF3] shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)]">
+<h3 class="text-label-md font-label-md text-tertiary uppercase tracking-wider mb-3">Ficha Técnica</h3>
+<div class="grid grid-cols-2 gap-y-3.5 gap-x-4">
+<div>
+<span class="text-body-sm font-body-sm text-tertiary block">Código</span>
+<span class="text-body-md font-body-md font-semibold text-on-surface mt-0.5 block">LEG-001</span>
+</div>
+<div>
+<span class="text-body-sm font-body-sm text-tertiary block">Unidade base</span>
+<span class="text-body-md font-body-md font-semibold text-on-surface mt-0.5 block">kg</span>
+</div>
+<div>
+<span class="text-body-sm font-body-sm text-tertiary block">Localização</span>
+<span class="text-body-md font-body-md font-semibold text-on-surface mt-0.5 block">Cozinha</span>
+</div>
+<div>
+<span class="text-body-sm font-body-sm text-tertiary block">Stock mínimo</span>
+<span class="text-body-md font-body-md font-semibold text-on-surface mt-0.5 block">8,0 kg</span>
+</div>
+<div>
+<span class="text-body-sm font-body-sm text-tertiary block">Fornecedor habitual</span>
+<span class="text-body-md font-body-md font-semibold text-on-surface mt-0.5 block truncate">Distribuidora Silva</span>
+</div>
+<div>
+<span class="text-body-sm font-body-sm text-tertiary block">Última atualização</span>
+<span class="text-body-md font-body-md font-semibold text-on-surface mt-0.5 block">Hoje, 09:15</span>
+</div>
+</div>
+</section>
+<!-- 6. BATCHES & EXPIRY ("Lotes e validade") -->
+<section class="flex flex-col gap-2.5">
+<div class="flex justify-between items-center">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Lotes e validade</h3>
+<a class="text-label-md font-label-md text-primary font-semibold hover:underline" href="#">Ver todos</a>
+</div>
+<!-- Lot 1: Expiring Soon -->
+<div class="bg-surface-container-lowest rounded-xl p-3 border border-[#E7ECF3] shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-body-md font-body-md font-semibold text-on-surface">LOT-TM-2501</span>
+<span class="text-body-sm font-body-sm text-tertiary">• 2,0 kg</span>
+</div>
+<span class="text-body-sm font-body-sm text-tertiary">Validade: Amanhã</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#D97706] text-badge font-badge whitespace-nowrap">
+            Expira em breve
+          </span>
+</div>
+<!-- Lot 2: Valid -->
+<div class="bg-surface-container-lowest rounded-xl p-3 border border-[#E7ECF3] shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-[#DEF7EC] text-[#03543F] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-body-md font-body-md font-semibold text-on-surface">LOT-TM-2502</span>
+<span class="text-body-sm font-body-sm text-tertiary">• 1,2 kg</span>
+</div>
+<span class="text-body-sm font-body-sm text-tertiary">Validade: Daqui a 5 dias</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-[#DEF7EC] text-[#03543F] text-badge font-badge whitespace-nowrap">
+            Válido
+          </span>
+</div>
+</section>
+<!-- 7. RECENT MOVEMENTS SECTION ("Movimentações recentes") -->
+<section class="flex flex-col gap-2.5">
+<div class="flex justify-between items-center">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Movimentações recentes</h3>
+<a class="text-label-md font-label-md text-primary font-semibold hover:underline" href="#">Ver histórico completo</a>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-[#E7ECF3] shadow-sm divide-y divide-[#E7ECF3]">
+<!-- Movement 1: Consumo -->
+<div class="p-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-[#F5F7FB] text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">skillet</span>
+</div>
+<div>
+<span class="text-body-md font-body-md font-medium text-on-surface block">Consumo registado</span>
+<span class="text-body-sm font-body-sm text-tertiary">Hoje, 11:30</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-body-md font-body-md font-bold text-on-surface">−1,5 kg</span>
+<span class="text-badge font-badge text-tertiary block">Cozinha</span>
+</div>
+</div>
+<!-- Movement 2: Inbound Delivery -->
+<div class="p-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-[#EAFBF3] text-[#169B70] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</div>
+<div>
+<span class="text-body-md font-body-md font-medium text-on-surface block">Receção de mercadoria</span>
+<span class="text-body-sm font-body-sm text-tertiary">Ontem, 16:45</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-body-md font-body-md font-bold text-[#169B70]">+5,0 kg</span>
+<span class="text-badge font-badge text-[#169B70] block">Entrada</span>
+</div>
+</div>
+<!-- Movement 3: Consumo -->
+<div class="p-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-[#F5F7FB] text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">skillet</span>
+</div>
+<div>
+<span class="text-body-md font-body-md font-medium text-on-surface block">Consumo registado</span>
+<span class="text-body-sm font-body-sm text-tertiary">Ontem, 12:10</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-body-md font-body-md font-bold text-on-surface">−2,0 kg</span>
+<span class="text-badge font-badge text-tertiary block">Cozinha</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BOTTOM NAVIGATION BAR (Shared Component Anchor) -->
+<!-- Active State: 'Stock' corresponds to inventory scope -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto z-50 bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline shadow-md dark:shadow-none flex justify-around items-center px-space-sm py-space-xs h-16">
+<!-- 1. Início (Inactive) -->
+<a class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-150 flex-1 py-1" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span class="text-badge font-badge mt-0.5">Início</span>
+</a>
+<!-- 2. Stock (ACTIVE) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary font-bold hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-150 flex-1 py-1 relative" href="#">
+<span class="material-symbols-outlined text-[20px] fill-icon">inventory_2</span>
+<span class="text-badge font-badge mt-0.5">Stock</span>
+<span class="w-1 h-1 bg-primary rounded-full mt-0.5"></span>
+</a>
+<!-- 3. Tarefas (Inactive) -->
+<a class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-150 flex-1 py-1" href="#">
+<span class="material-symbols-outlined text-[20px]">checklist</span>
+<span class="text-badge font-badge mt-0.5">Tarefas</span>
+</a>
+<!-- 4. Relatórios (Inactive) -->
+<a class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-150 flex-1 py-1" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="text-badge font-badge mt-0.5">Relatórios</span>
+</a>
+<!-- 5. Mais (Inactive) -->
+<a class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-150 flex-1 py-1" href="#">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+<span class="text-badge font-badge mt-0.5">Mais</span>
+</a>
+</nav>
+</div>
+</body></html>

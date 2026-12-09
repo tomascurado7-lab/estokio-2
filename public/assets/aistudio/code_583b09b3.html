@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ESTOKIO - Contar Stock</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#b3c5ff",
+            "surface-tint": "#0054d8",
+            "surface-container": "#e9edff",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface": "#f9f9ff",
+            "surface-bright": "#f9f9ff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#bfc7d4",
+            "secondary-fixed-dim": "#b5c8e8",
+            "primary": "#0052d6",
+            "on-secondary-container": "#4f627e",
+            "primary-fixed": "#dbe1ff",
+            "surface-container-low": "#f1f3ff",
+            "error-container": "#ffdad6",
+            "on-surface": "#121b2e",
+            "surface-dim": "#d1daf4",
+            "outline": "#737687",
+            "inverse-primary": "#b3c5ff",
+            "on-tertiary-fixed": "#141c25",
+            "secondary": "#4d5f7b",
+            "on-secondary-fixed-variant": "#354862",
+            "surface-variant": "#d9e2fc",
+            "tertiary-fixed": "#dbe3f0",
+            "inverse-surface": "#273044",
+            "tertiary-container": "#6e7681",
+            "on-primary-fixed": "#00174a",
+            "surface-container-highest": "#d9e2fc",
+            "surface-container-high": "#e1e8ff",
+            "on-primary-container": "#fffeff",
+            "secondary-fixed": "#d4e3ff",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#424655",
+            "tertiary": "#555e68",
+            "secondary-container": "#cbdeff",
+            "on-tertiary-fixed-variant": "#3f4752",
+            "inverse-on-surface": "#edf0ff",
+            "primary-container": "#246bfd",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#003ea6",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#fffdff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f9f9ff",
+            "on-background": "#121b2e",
+            "on-secondary-fixed": "#071c35",
+            "outline-variant": "#c2c6d8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.25rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "gutter": "1rem",
+            "margin-desktop": "2rem",
+            "space-xl": "1.75rem",
+            "space-xs": "0.25rem",
+            "gutter-desktop": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "metric-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "metric-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "badge": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["17px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "metric-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "metric-md": ["19px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "badge": ["10px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .key-tap {
+      transition: all 0.1s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .key-tap:active {
+      transform: scale(0.96);
+      background-color: #e1e8ff !important;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex justify-center selection:bg-primary selection:text-on-primary">
+<!-- Mobile Container mimicking the ESTOKIO app frame -->
+<main class="w-full max-w-md bg-surface-container-lowest min-h-screen flex flex-col relative shadow-xl overflow-hidden pb-4">
+<!-- Top App Bar following Shared Components guidance -->
+<header class="flex justify-between items-center w-full px-space-md py-space-sm h-14 bg-surface dark:bg-inverse-surface border-b border-outline-variant/30 sticky top-0 z-20">
+<button aria-label="Voltar" class="w-10 h-10 flex items-center justify-center rounded-xl text-on-surface hover:bg-surface-container-high active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Contar stock</h1>
+</div>
+<button aria-label="Mais opções" class="w-10 h-10 flex items-center justify-center rounded-xl text-on-surface hover:bg-surface-container-high active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[24px]">more_vert</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<div class="flex-1 px-space-md flex flex-col justify-between pt-3">
+<!-- Stepper and Target Meta -->
+<section class="space-y-3">
+<!-- Step Stepper Pills Indicator -->
+<div class="flex items-center justify-center gap-2 py-1">
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary">
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary text-[11px] font-bold flex items-center justify-center">1</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">Passo 1</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span>
+<div class="w-2.5 h-2.5 rounded-full bg-outline-variant/60"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-outline-variant/60"></div>
+</div>
+<!-- Target Item Identity Card -->
+<div class="bg-surface-container-low rounded-xl p-3 border border-outline-variant/40 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-surface-container-lowest border border-outline-variant/50 flex items-center justify-center text-primary-container shadow-sm">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Tomate Fresco</h2>
+<span class="bg-surface-variant/70 text-primary font-badge text-badge px-2 py-0.5 rounded-full font-bold uppercase">Legumes</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-outline">location_on</span>
+                Área: Cozinha Central • Armário Frio
+              </p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-outline block">Esperado</span>
+<span class="font-metric-md text-metric-md text-on-surface font-bold">12,0 <span class="text-[13px] font-normal text-secondary">kg</span></span>
+</div>
+</div>
+<!-- Big Display Counter Area -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/50 p-4 shadow-sm relative focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/20 transition-all">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md text-secondary tracking-wide uppercase font-semibold">Quantidade física</span>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[16px]">scale</span>
+              Unidade atual: kg
+            </span>
+</div>
+<!-- Large Display Numeric Value with Unit Selector -->
+<div class="flex items-baseline justify-between pt-1 pb-2">
+<div class="flex items-baseline gap-1">
+<span class="font-display text-[46px] leading-tight font-extrabold tracking-tight text-on-surface" id="quantity-display">12,5</span>
+<span class="w-1.5 h-8 bg-primary-container animate-pulse rounded-full inline-block ml-0.5"></span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-high p-1 rounded-xl border border-outline-variant/30">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest font-headline-sm text-[13px] text-primary font-bold shadow-xs" type="button">kg</button>
+<button class="px-3 py-1.5 rounded-lg font-headline-sm text-[13px] text-secondary hover:text-on-surface font-medium" type="button">un</button>
+<button class="px-3 py-1.5 rounded-lg font-headline-sm text-[13px] text-secondary hover:text-on-surface font-medium" type="button">g</button>
+</div>
+</div>
+<!-- Stock discrepancy feedback badge -->
+<div class="pt-2 border-t border-outline-variant/30 flex items-center justify-between text-secondary">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Diferença em stock:</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold bg-primary/10 px-2 py-0.5 rounded-md">+0,5 kg (+4.1%)</span>
+</div>
+</div>
+</section>
+<!-- Ergonomic Mobile Touch Keypad (3x4 Grid for Fast Kitchen Audit) -->
+<section class="mt-4 mb-2 space-y-2">
+<div class="grid grid-cols-3 gap-2">
+<!-- Row 1 -->
+<button class="key-tap h-14 rounded-xl bg-surface-container-low border border-outline-variant/40 flex items-center justify-center font-display text-[26px] font-bold text-on-surface shadow-xs active:bg-surface-variant" onclick="appendDigit('1')" type="button">1</button>
+<button class="key-tap h-14 rounded-xl bg-surface-container-low border border-outline-variant/40 flex items-center justify-center font-display text-[26px] font-bold text-on-surface shadow-xs active:bg-surface-variant" onclick="appendDigit('2')" type="button">2</button>
+<button class="key-tap h-14 rounded-xl bg-surface-container-low border border-outline-variant/40 flex items-center justify-center font-display text-[26px] font-bold text-on-surface shadow-xs active:bg-surface-variant" onclick="appendDigit('3')" type="button">3</button>
+<!-- Row 2 -->
+<button class="key-tap h-14 rounded-xl bg-surface-container-low border border-outline-variant/40 flex items-center justify-center font-display text-[26px] font-bold text-on-surface shadow-xs active:bg-surface-variant" onclick="appendDigit('4')" type="button">4</button>
+<button class="key-tap h-14 rounded-xl bg-surface-container-low border border-outline-variant/40 flex items-center justify-center font-display text-[26px] font-bold text-on-surface shadow-xs active:bg-surface-variant" onclick="appendDigit('5')" type="button">5</button>
+<button class="key-tap h-14 rounded-xl bg-surface-container-low border border-outline-variant/40 flex items-center justify-center font-display text-[26px] font-bold text-on-surface shadow-xs active:bg-surface-variant" onclick="appendDigit('6')" type="button">6</button>
+<!-- Row 3 -->
+<button class="key-tap h-14 rounded-xl bg-surface-container-low border border-outline-variant/40 flex items-center justify-center font-display text-[26px] font-bold text-on-surface shadow-xs active:bg-surface-variant" onclick="appendDigit('7')" type="button">7</button>
+<button class="key-tap h-14 rounded-xl bg-surface-container-low border border-outline-variant/40 flex items-center justify-center font-display text-[26px] font-bold text-on-surface shadow-xs active:bg-surface-variant" onclick="appendDigit('8')" type="button">8</button>
+<button class="key-tap h-14 rounded-xl bg-surface-container-low border border-outline-variant/40 flex items-center justify-center font-display text-[26px] font-bold text-on-surface shadow-xs active:bg-surface-variant" onclick="appendDigit('9')" type="button">9</button>
+<!-- Row 4 -->
+<button class="key-tap h-14 rounded-xl bg-surface-container-low border border-outline-variant/40 flex items-center justify-center font-display text-[28px] font-extrabold text-on-surface shadow-xs active:bg-surface-variant" onclick="appendSeparator()" type="button">,</button>
+<button class="key-tap h-14 rounded-xl bg-surface-container-low border border-outline-variant/40 flex items-center justify-center font-display text-[26px] font-bold text-on-surface shadow-xs active:bg-surface-variant" onclick="appendDigit('0')" type="button">0</button>
+<button class="key-tap h-14 rounded-xl bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-on-surface shadow-xs active:bg-surface-variant" onclick="deleteDigit()" type="button">
+<span class="material-symbols-outlined text-[26px]">backspace</span>
+</button>
+</div>
+<!-- Quick Addition Increments Chips -->
+<div class="grid grid-cols-4 gap-2 pt-1">
+<button class="py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 font-label-md text-label-md font-semibold text-secondary hover:text-primary active:scale-95 transition-all text-center" onclick="adjustQuick(0.5)" type="button">+0.5</button>
+<button class="py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 font-label-md text-label-md font-semibold text-secondary hover:text-primary active:scale-95 transition-all text-center" onclick="adjustQuick(1.0)" type="button">+1.0</button>
+<button class="py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 font-label-md text-label-md font-semibold text-secondary hover:text-primary active:scale-95 transition-all text-center" onclick="adjustQuick(5.0)" type="button">+5.0</button>
+<button class="py-2 rounded-lg bg-error-container/40 border border-error/20 font-label-md text-label-md font-semibold text-error hover:bg-error-container active:scale-95 transition-all text-center" onclick="clearValue()" type="button">Limpar</button>
+</div>
+</section>
+<!-- Primary Action CTA -->
+<footer class="pt-2 pb-1">
+<button class="w-full h-12 bg-primary-container hover:bg-primary active:scale-[0.98] text-on-primary font-headline-sm text-headline-sm rounded-xl flex items-center justify-center gap-2 shadow-md transition-all duration-150" type="button">
+<span>Próximo</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<p class="text-center font-body-sm text-body-sm text-secondary/70 mt-2">
+          Item 1 de 14 • Auditoria Cozinha Geral
+        </p>
+</footer>
+</div>
+</main>
+<!-- Interactive keypad script -->
+<script>
+    let currentValue = '12,5';
+    const displayElement = document.getElementById('quantity-display');
+
+    function updateDisplay() {
+      displayElement.textContent = currentValue || '0';
+    }
+
+    function appendDigit(digit) {
+      if (currentValue === '0') {
+        currentValue = digit;
+      } else {
+        if (currentValue.length < 7) {
+          currentValue += digit;
+        }
+      }
+      updateDisplay();
+    }
+
+    function appendSeparator() {
+      if (!currentValue.includes(',')) {
+        currentValue += ',';
+        updateDisplay();
+      }
+    }
+
+    function deleteDigit() {
+      if (currentValue.length > 0) {
+        currentValue = currentValue.slice(0, -1);
+      }
+      if (currentValue === '') {
+        currentValue = '0';
+      }
+      updateDisplay();
+    }
+
+    function clearValue() {
+      currentValue = '0';
+      updateDisplay();
+    }
+
+    function adjustQuick(amount) {
+      let num = parseFloat(currentValue.replace(',', '.')) || 0;
+      num = Math.max(0, num + amount);
+      currentValue = (Math.round(num * 10) / 10).toString().replace('.', ',');
+      updateDisplay();
+    }
+  </script>
+</body></html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ESTOKIO — JARVIS Assistente Inteligente</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#b3c5ff",
+            "surface-tint": "#0054d8",
+            "surface-container": "#e9edff",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface": "#f9f9ff",
+            "surface-bright": "#f9f9ff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#bfc7d4",
+            "secondary-fixed-dim": "#b5c8e8",
+            "primary": "#0052d6",
+            "on-secondary-container": "#4f627e",
+            "primary-fixed": "#dbe1ff",
+            "surface-container-low": "#f1f3ff",
+            "error-container": "#ffdad6",
+            "on-surface": "#121b2e",
+            "surface-dim": "#d1daf4",
+            "outline": "#737687",
+            "inverse-primary": "#b3c5ff",
+            "on-tertiary-fixed": "#141c25",
+            "secondary": "#4d5f7b",
+            "on-secondary-fixed-variant": "#354862",
+            "surface-variant": "#d9e2fc",
+            "tertiary-fixed": "#dbe3f0",
+            "inverse-surface": "#273044",
+            "tertiary-container": "#6e7681",
+            "on-primary-fixed": "#00174a",
+            "surface-container-highest": "#d9e2fc",
+            "surface-container-high": "#e1e8ff",
+            "on-primary-container": "#fffeff",
+            "secondary-fixed": "#d4e3ff",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#424655",
+            "tertiary": "#555e68",
+            "secondary-container": "#cbdeff",
+            "on-tertiary-fixed-variant": "#3f4752",
+            "inverse-on-surface": "#edf0ff",
+            "primary-container": "#246bfd",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#003ea6",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#fffdff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f9f9ff",
+            "on-background": "#121b2e",
+            "on-secondary-fixed": "#071c35",
+            "outline-variant": "#c2c6d8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.25rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "gutter": "1rem",
+            "margin-desktop": "2rem",
+            "space-xl": "1.75rem",
+            "space-xs": "0.25rem",
+            "gutter-desktop": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "metric-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "metric-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "badge": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["17px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "metric-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "metric-md": ["19px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "badge": ["10px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex items-center justify-center p-0 md:p-6 overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<!-- Mobile Frame Container (Simulating Screen 9 - JARVIS Copilot Modal Context) -->
+<div class="relative w-full max-w-md h-screen md:h-[844px] md:max-h-[813px] bg-surface flex flex-col md:rounded-[40px] md:shadow-2xl md:border md:border-outline-variant overflow-hidden">
+<!-- Underneath Context / Mock Dimmed Inventory Canvas behind Modal -->
+<div class="absolute inset-0 bg-surface-container-low flex flex-col pointer-events-none opacity-40 blur-[1px]">
+<!-- Mock Top Header Behind -->
+<div class="w-full px-space-md py-space-sm h-14 bg-surface border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Detalhes do produto</span>
+</div>
+<span class="material-symbols-outlined text-outline">more_vert</span>
+</div>
+<!-- Mock Stock Summary Elements -->
+<div class="p-space-md space-y-3">
+<div class="h-28 bg-surface-container-lowest rounded-xl border border-outline-variant p-4"></div>
+<div class="h-44 bg-surface-container-lowest rounded-xl border border-outline-variant p-4"></div>
+<div class="h-24 bg-surface-container-lowest rounded-xl border border-outline-variant p-4"></div>
+</div>
+</div>
+<!-- Backdrop Dimmer Overlay -->
+<div class="absolute inset-0 bg-[#07111e]/70 backdrop-blur-[3px] z-10 transition-opacity"></div>
+<!-- JARVIS Copilot Modal Container (Floating Bottom Sheet / Dark Navy High-Tech Hub) -->
+<main class="relative z-20 mt-auto w-full h-[94%] md:h-[90%] bg-inverse-surface text-inverse-on-surface flex flex-col rounded-t-[32px] shadow-2xl border-t border-outline/30 overflow-hidden">
+<!-- Top Drag Handle & Status Bar Accent -->
+<div class="w-full pt-3 pb-2 flex flex-col items-center justify-center">
+<div class="w-12 h-1.5 bg-outline/40 rounded-full mb-1"></div>
+</div>
+<!-- JARVIS Modal Header -->
+<header class="px-space-md py-space-sm flex items-center justify-between border-b border-outline/20">
+<div class="flex items-center gap-3">
+<!-- JARVIS Glowing AI Icon Avatar -->
+<div class="relative w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center shadow-lg shadow-primary-container/30 ring-2 ring-primary-fixed/20">
+<span class="material-symbols-outlined text-on-primary text-[22px]" data-icon="smart_toy">smart_toy</span>
+<div class="absolute -top-1 -right-1 w-3 h-3 bg-[#169B70] rounded-full ring-2 ring-inverse-surface animate-pulse"></div>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h1 class="font-headline-sm text-headline-sm text-inverse-on-surface tracking-tight font-bold">JARVIS</h1>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed/20 text-inverse-primary font-badge text-badge border border-primary-fixed/30 uppercase">Copiloto</span>
+</div>
+<p class="font-body-sm text-body-sm text-tertiary-fixed-dim">Assistente Inteligente de Stock</p>
+</div>
+</div>
+<!-- Action Controls / Close Button -->
+<div class="flex items-center gap-1">
+<button aria-label="Limpar conversa" class="w-9 h-9 rounded-full flex items-center justify-center text-tertiary-fixed-dim hover:text-inverse-on-surface hover:bg-surface-variant/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="refresh">refresh</span>
+</button>
+<button aria-label="Fechar JARVIS" class="w-9 h-9 rounded-full flex items-center justify-center text-tertiary-fixed-dim hover:text-inverse-on-surface hover:bg-surface-variant/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[22px]" data-icon="close">close</span>
+</button>
+</div>
+</header>
+<!-- Chat Conversation Canvas -->
+<div class="flex-1 overflow-y-auto px-space-md py-space-md space-y-4">
+<!-- Timestamp Pill -->
+<div class="flex justify-center">
+<span class="px-3 py-1 rounded-full bg-outline/15 text-tertiary-fixed-dim font-label-sm text-label-sm">
+            Hoje, 11:42 • Restaurante Central
+          </span>
+</div>
+<!-- User Message Bubble (Right Aligned) -->
+<div class="flex justify-end items-end gap-2 pl-8">
+<div class="bg-primary-container text-on-primary-container px-4 py-3 rounded-2xl rounded-tr-xs shadow-md max-w-[85%]">
+<p class="font-body-md text-body-md font-medium text-right leading-relaxed">
+              Qual é o stock atual de frango?
+            </p>
+<div class="flex justify-end items-center gap-1 mt-1 text-on-primary-container/70">
+<span class="font-badge text-badge">11:42</span>
+<span class="material-symbols-outlined text-[13px]" data-icon="done_all">done_all</span>
+</div>
+</div>
+</div>
+<!-- AI JARVIS Response Message Group (Left Aligned) -->
+<div class="flex items-start gap-2.5 pr-2">
+<!-- Mini Avatar -->
+<div class="w-7 h-7 rounded-lg bg-primary-container flex-shrink-0 flex items-center justify-center mt-1">
+<span class="material-symbols-outlined text-on-primary text-[15px]" data-icon="bolt">bolt</span>
+</div>
+<div class="space-y-3 flex-1 max-w-[92%]">
+<!-- Text Response Bubble -->
+<div class="bg-surface-variant/15 border border-outline/25 text-inverse-on-surface px-4 py-3.5 rounded-2xl rounded-tl-xs shadow-sm">
+<p class="font-body-md text-body-md leading-relaxed text-inverse-on-surface">
+                O frango tem <strong class="text-inverse-primary font-bold">2,4 kg</strong> disponíveis na cozinha. O stock mínimo é <span class="font-semibold text-inverse-on-surface">5 kg</span>. Está em estado <span class="text-error-container font-bold inline-flex items-center gap-0.5"><span class="w-1.5 h-1.5 rounded-full bg-error inline-block"></span>Crítico</span>.
+              </p>
+<p class="font-body-sm text-body-sm text-tertiary-fixed-dim mt-2 pt-2 border-t border-outline/20">
+                A taxa de consumo média é de 1,8 kg/dia. Risco alto de rutura no almoço de hoje.
+              </p>
+</div>
+<!-- Embedded Interactive Action Card (Screen 9 Reference) -->
+<div class="bg-surface-container-lowest text-on-surface rounded-2xl p-4 shadow-lg border border-outline-variant space-y-3">
+<!-- Item Summary Row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[22px]" data-icon="restaurant">restaurant</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Frango</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cozinha Principal • Lote #409</p>
+</div>
+</div>
+<!-- Status Badge -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-badge text-badge text-error font-bold">2,4 kg • Crítico</span>
+</div>
+</div>
+<!-- Data Metrics Grid -->
+<div class="grid grid-cols-2 gap-2 bg-surface-container-low p-2.5 rounded-xl border border-outline-variant/60">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Stock Mínimo</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">5,0 kg</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Défice Estimado</span>
+<span class="font-headline-sm text-headline-sm text-error font-bold">-2,6 kg</span>
+</div>
+</div>
+<!-- Quick Action Stack Buttons -->
+<div class="space-y-1.5 pt-1">
+<!-- Action 1: Ver Produto -->
+<button class="w-full h-11 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-headline-sm text-body-md flex items-center justify-between transition-colors active:scale-98">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+                    Ver produto
+                  </span>
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Action 2: Criar Pedido de Compra (Primary Action) -->
+<button class="w-full h-11 px-3 rounded-xl bg-primary text-on-primary font-headline-sm text-body-md flex items-center justify-between shadow-sm hover:brightness-110 active:scale-98 transition-all">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="shopping_cart_checkout">shopping_cart_checkout</span>
+                    Criar pedido de compra
+                  </span>
+<span class="px-2 py-0.5 rounded-lg bg-on-primary/20 text-on-primary font-label-sm text-label-sm">Urgente</span>
+</button>
+<!-- Action 3: Iniciar Contagem -->
+<button class="w-full h-11 px-3 rounded-xl bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface font-headline-sm text-body-md flex items-center justify-between transition-colors active:scale-98">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="pin">pin</span>
+                    Iniciar contagem
+                  </span>
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Follow-up Suggestion Chips -->
+<div class="pt-1 flex flex-wrap gap-1.5">
+<button class="px-3 py-1.5 rounded-full bg-surface-variant/20 hover:bg-surface-variant/30 text-inverse-primary border border-outline/20 font-label-md text-label-md flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[14px]" data-icon="local_shipping">local_shipping</span>
+                Quando chega o fornecedor?
+              </button>
+<button class="px-3 py-1.5 rounded-full bg-surface-variant/20 hover:bg-surface-variant/30 text-inverse-primary border border-outline/20 font-label-md text-label-md flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[14px]" data-icon="history">history</span>
+                Ver saídas de ontem
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Context Toolbar / Pre-canned Suggestions -->
+<div class="px-space-md py-1 border-t border-outline/10 flex items-center gap-2 overflow-x-auto no-scrollbar">
+<span class="font-badge text-badge text-tertiary-fixed-dim uppercase tracking-wider flex items-center gap-1 flex-shrink-0">
+<span class="material-symbols-outlined text-[12px]" data-icon="auto_awesome">auto_awesome</span>
+          Sugestões:
+        </span>
+<button class="px-2.5 py-1 rounded-lg bg-surface-variant/10 text-inverse-on-surface hover:bg-surface-variant/20 text-body-sm font-body-sm whitespace-nowrap transition-colors">
+          Produtos a expirar hoje
+        </button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-variant/10 text-inverse-on-surface hover:bg-surface-variant/20 text-body-sm font-body-sm whitespace-nowrap transition-colors">
+          Custo de desperdício da semana
+        </button>
+</div>
+<!-- Bottom Chat Input Bar -->
+<footer class="p-space-md pt-2 pb-5 bg-inverse-surface border-t border-outline/20">
+<form class="flex items-center gap-2" onsubmit="event.preventDefault()">
+<!-- Input Field Wrapper -->
+<div class="relative flex-1 flex items-center">
+<span class="absolute left-3.5 material-symbols-outlined text-tertiary-fixed-dim text-[20px]" data-icon="smart_toy">smart_toy</span>
+<input class="w-full h-12 pl-10 pr-11 bg-surface-variant/15 border border-outline/30 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl text-inverse-on-surface placeholder:text-tertiary-fixed-dim font-body-md text-body-md outline-none transition-all" placeholder="Perguntar ao JARVIS..." type="text" value=""/>
+<!-- Voice Input Button inside input -->
+<button class="absolute right-2.5 w-7 h-7 rounded-lg flex items-center justify-center text-tertiary-fixed-dim hover:text-inverse-on-surface transition-colors" title="Gravar áudio" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="mic">mic</span>
+</button>
+</div>
+<!-- Send Action Button -->
+<button aria-label="Enviar mensagem" class="w-12 h-12 rounded-xl bg-primary hover:bg-primary-container text-on-primary flex items-center justify-center shadow-lg shadow-primary/30 active:scale-95 transition-all flex-shrink-0" type="submit">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_upward">arrow_upward</span>
+</button>
+</form>
+<!-- Micro Disclaimer Caption -->
+<p class="text-center font-badge text-badge text-tertiary-fixed-dim/70 mt-2">
+          JARVIS v2.4 • Sincronizado com o inventário local do restaurante
+        </p>
+</footer>
+</main>
+</div>
+</body></html>

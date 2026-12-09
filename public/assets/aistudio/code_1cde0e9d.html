@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+
+<html lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ESTOKIO — Tarefas &amp; Operações Diárias</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#555e68",
+            "secondary": "#4d5f7b",
+            "on-surface-variant": "#424655",
+            "secondary-fixed": "#d4e3ff",
+            "on-secondary": "#ffffff",
+            "on-background": "#121b2e",
+            "surface-bright": "#f9f9ff",
+            "inverse-surface": "#273044",
+            "on-tertiary-fixed": "#141c25",
+            "error-container": "#ffdad6",
+            "on-primary-container": "#fffeff",
+            "surface-dim": "#d1daf4",
+            "on-primary": "#ffffff",
+            "inverse-on-surface": "#edf0ff",
+            "on-primary-fixed-variant": "#003ea6",
+            "surface-container": "#e9edff",
+            "primary-fixed": "#dbe1ff",
+            "on-tertiary": "#ffffff",
+            "on-secondary-container": "#4f627e",
+            "surface-container-highest": "#d9e2fc",
+            "tertiary-fixed-dim": "#bfc7d4",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#071c35",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f1f3ff",
+            "outline": "#737687",
+            "on-tertiary-fixed-variant": "#3f4752",
+            "on-tertiary-container": "#fffdff",
+            "surface-container-high": "#e1e8ff",
+            "outline-variant": "#c2c6d8",
+            "background": "#f9f9ff",
+            "primary": "#0052d6",
+            "tertiary-fixed": "#dbe3f0",
+            "on-primary-fixed": "#00174a",
+            "primary-fixed-dim": "#b3c5ff",
+            "on-secondary-fixed-variant": "#354862",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#b5c8e8",
+            "tertiary-container": "#6e7681",
+            "surface-tint": "#0054d8",
+            "on-surface": "#121b2e",
+            "inverse-primary": "#b3c5ff",
+            "secondary-container": "#cbdeff",
+            "surface": "#f9f9ff",
+            "on-error-container": "#93000a",
+            "primary-container": "#246bfd",
+            "surface-variant": "#d9e2fc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "1.75rem",
+            "space-sm": "0.5rem",
+            "gutter-desktop": "1.5rem",
+            "margin": "1rem",
+            "space-lg": "1.25rem",
+            "gutter": "1rem",
+            "margin-desktop": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "metric-lg": ["Plus Jakarta Sans"],
+            "badge": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "metric-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-sm": ["17px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "metric-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "badge": ["10px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-lg": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "metric-md": ["19px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f3ff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex justify-center items-start py-0 md:py-8 bg-surface-container-low text-on-surface">
+<!-- Mobile Screen Container mimicking native iOS/Android device frame in modern SaaS control room -->
+<div class="w-full max-w-[428px] bg-background min-h-screen md:min-h-[926px] md:max-h-[926px] md:rounded-[40px] md:shadow-2xl md:ring-1 md:ring-outline-variant flex flex-col relative overflow-hidden">
+<!-- iOS / Android Status bar simulator -->
+<div class="w-full h-11 px-6 pt-3 flex justify-between items-center bg-surface-container-lowest z-40 select-none">
+<span class="text-label-sm font-label-sm font-bold text-on-surface">9:41</span>
+<div class="flex items-center space-x-2 text-on-surface">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[18px]">battery_full</span>
+</div>
+</div>
+<!-- Header TopAppBar (Clean, semantic, brand anchored) -->
+<header class="bg-surface-container-lowest px-margin py-space-sm flex items-center justify-between shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] z-30">
+<div class="flex items-center space-x-3">
+<button aria-label="Voltar" class="w-9 h-9 rounded-xl flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[22px]">arrow_back</span>
+</button>
+<div>
+<div class="flex items-center space-x-1.5">
+<h1 class="text-headline-sm font-headline-sm font-bold text-on-surface tracking-tight">Tarefas &amp; Operações</h1>
+</div>
+<p class="text-label-sm font-label-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary-container">store</span>
+            Restaurante Central • Maputo
+          </p>
+</div>
+</div>
+<div class="flex items-center space-x-1">
+<button aria-label="Calendário" class="w-9 h-9 rounded-xl flex items-center justify-center text-secondary hover:text-primary hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</button>
+<button aria-label="Filtros avançados" class="w-9 h-9 rounded-xl flex items-center justify-center text-secondary hover:text-primary hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Main Content Canvas -->
+<main class="flex-1 overflow-y-auto custom-scroll pb-24 px-margin pt-space-sm space-y-space-md">
+<!-- Operational Progress Bar Card -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/50 shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)]">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center space-x-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-label-md font-label-md font-bold text-on-surface">Turno Almoço • Turno Activo</span>
+</div>
+<span class="text-label-md font-label-md font-bold text-primary">65% Concluído</span>
+</div>
+<!-- Progress track -->
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden mb-2.5">
+<div class="bg-primary-container h-full rounded-full transition-all duration-500 ease-out" style="width: 65%;"></div>
+</div>
+<div class="flex justify-between items-center text-label-sm font-label-sm text-secondary">
+<span>4 de 6 tarefas operacionais cumpridas</span>
+<span class="font-medium text-on-surface">Faltam 2 urgentes</span>
+</div>
+</section>
+<!-- Segmented Filter Tabs -->
+<nav aria-label="Filtro de Tarefas" class="flex p-1 bg-surface-container-high rounded-xl space-x-1 text-label-md font-label-md select-none">
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-surface-container-lowest text-primary font-bold text-center shadow-sm transition-all active:scale-98">
+          Hoje <span class="ml-1 text-label-sm bg-primary-fixed text-primary px-1.5 py-0.5 rounded-full">6</span>
+</button>
+<button class="flex-1 py-1.5 px-3 rounded-lg text-secondary font-medium text-center hover:text-on-surface transition-all active:scale-98">
+          Pendentes <span class="ml-1 text-label-sm bg-error-container text-error px-1.5 py-0.5 rounded-full font-bold">2</span>
+</button>
+<button class="flex-1 py-1.5 px-3 rounded-lg text-secondary font-medium text-center hover:text-on-surface transition-all active:scale-98">
+          Concluídas
+        </button>
+</nav>
+<!-- AI ASSISTANT: JARVIS Dynamic Alert Card -->
+<section class="bg-inverse-surface text-on-primary rounded-xl p-space-md shadow-md border border-inverse-surface relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-28 h-28 bg-primary/20 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start space-x-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0 text-on-primary">
+<span class="material-symbols-outlined text-[19px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="text-label-sm font-label-sm font-bold tracking-wider text-primary-fixed uppercase">JARVIS Inteligência</span>
+<span class="text-[10px] text-tertiary-fixed-dim">Há 4 min</span>
+</div>
+<p class="text-body-sm font-body-sm text-surface-container-high leading-relaxed mb-3">
+              Detetei que a receção de <strong class="text-on-primary">Laticínios</strong> atrasou 30 min. Deseja reatribuir a conferência ao sub-chefe para evitar fila no cais?
+            </p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 bg-primary-container text-on-primary rounded-lg text-label-sm font-label-sm font-bold hover:bg-primary transition-all active:scale-95">
+                Reatribuir
+              </button>
+<button class="px-3 py-1.5 bg-inverse-surface/80 border border-outline/40 text-surface-dim rounded-lg text-label-sm font-label-sm font-medium hover:bg-surface-variant/20 transition-all active:scale-95">
+                Dispensar
+              </button>
+</div>
+</div>
+</div>
+</section>
+<!-- SEÇÃO 1: Prioridade Alta (Urgente) -->
+<section class="space-y-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-error text-[18px]" style="font-variation-settings: 'FILL' 1;">error</span>
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface">Prioridade Alta</h2>
+</div>
+<span class="text-badge font-badge bg-error-container text-error px-2 py-0.5 rounded-full font-bold">2 URGENTES</span>
+</div>
+<!-- Task Card 1: Receber encomenda Distribuidora Silva -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/60 shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] hover:border-primary-container/40 transition-all">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-start space-x-3">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed/60 flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px]">local_shipping</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface leading-snug">Receber encomenda Distribuidora Silva</h3>
+<p class="text-body-sm font-body-sm text-secondary mt-0.5">Fornecedor em conferência no armazém • 14 itens</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full text-badge font-badge bg-[#F2A93B]/15 text-[#C9821E] font-bold shrink-0">Pendente</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30 mt-3">
+<div class="flex items-center space-x-3 text-label-sm font-label-sm text-secondary">
+<span class="flex items-center gap-1 font-semibold text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-tertiary">schedule</span>
+                09:30 - 11:00
+              </span>
+<span class="text-tertiary">|</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">person</span>
+                Chefe Rafael
+              </span>
+</div>
+<button class="bg-primary-container text-on-primary px-3.5 py-1.5 rounded-lg text-label-sm font-label-sm font-bold shadow-sm hover:bg-primary transition-all active:scale-95 flex items-center gap-1">
+<span>Conferir</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Task Card 2: Repor Frango na Cozinha -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/60 shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] hover:border-primary-container/40 transition-all">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-start space-x-3">
+<div class="w-10 h-10 rounded-xl bg-error-container/60 flex items-center justify-center text-error shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface leading-snug">Repor Frango na Cozinha</h3>
+<p class="text-body-sm font-body-sm text-secondary mt-0.5">Stock em nível crítico: <span class="text-error font-semibold">2,4 kg</span> (Mín: 5 kg)</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full text-badge font-badge bg-[rgba(230,75,75,0.12)] text-[#E64B4B] font-bold shrink-0">Crítico</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30 mt-3">
+<div class="flex items-center space-x-2 text-label-sm font-label-sm text-error font-bold">
+<span class="material-symbols-outlined text-[15px]">bolt</span>
+<span>Imediato</span>
+</div>
+<button class="bg-secondary-fixed text-on-secondary-fixed px-3.5 py-1.5 rounded-lg text-label-sm font-label-sm font-bold hover:bg-secondary-container transition-all active:scale-95">
+              Ver pedido
+            </button>
+</div>
+</article>
+</section>
+<!-- SEÇÃO 2: Rotina da Manhã -->
+<section class="space-y-2.5 pt-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]">wb_sunny</span>
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface">Rotina da Manhã</h2>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">2 tarefas</span>
+</div>
+<!-- Task Card 3: Contagem de Stock - Câmara Frigorífica -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/60 shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] hover:border-primary-container/40 transition-all">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-start space-x-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px]">ac_unit</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface leading-snug">Contagem de Stock - Câmara Frigorífica</h3>
+<p class="text-body-sm font-body-sm text-secondary mt-0.5">Carnes, mariscos e polpas • 8 de 18 contados</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full text-badge font-badge bg-primary-fixed text-primary font-bold shrink-0">Em curso</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30 mt-3">
+<div class="flex items-center space-x-3 text-label-sm font-label-sm text-secondary">
+<span class="flex items-center gap-1 font-semibold text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-tertiary">schedule</span>
+                10:00 - 12:00
+              </span>
+<span class="text-tertiary">|</span>
+<span class="text-on-surface-variant font-medium">Chef Rafael</span>
+</div>
+<button class="bg-primary-container text-on-primary px-3.5 py-1.5 rounded-lg text-label-sm font-label-sm font-bold hover:bg-primary transition-all active:scale-95 flex items-center gap-1">
+<span>Continuar</span>
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+</button>
+</div>
+</article>
+<!-- Task Card 4: Verificar Validade de Frescos -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/60 shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] hover:border-primary-container/40 transition-all">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-start space-x-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-tertiary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px]">event_repeat</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface leading-snug">Verificar Validade de Frescos</h3>
+<p class="text-body-sm font-body-sm text-secondary mt-0.5">4 itens expiram em 2 dias (Alface, Tomate)</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full text-badge font-badge bg-[#F2A93B]/15 text-[#C9821E] font-bold shrink-0">Pendente</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30 mt-3">
+<div class="flex items-center space-x-2 text-label-sm font-label-sm text-secondary">
+<span class="material-symbols-outlined text-[15px] text-tertiary">schedule</span>
+<span>Até 12:00</span>
+</div>
+<button class="bg-surface-container-high text-on-surface px-3.5 py-1.5 rounded-lg text-label-sm font-label-sm font-semibold hover:bg-surface-variant transition-all active:scale-95">
+              Iniciar
+            </button>
+</div>
+</article>
+</section>
+<!-- SEÇÃO 3: Rotina de Encerramento / Tarde -->
+<section class="space-y-2.5 pt-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">nights_stay</span>
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface">Rotina de Encerramento / Tarde</h2>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">1 tarefa</span>
+</div>
+<!-- Task Card 5: Registo de Desperdício do Almoço -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/60 shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] opacity-95">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-start space-x-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-secondary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px]">delete_sweep</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface leading-snug">Registo de Desperdício do Almoço</h3>
+<p class="text-body-sm font-body-sm text-secondary mt-0.5">Balanço de quebras • Cozinha &amp; Bar</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full text-badge font-badge bg-surface-container-high text-secondary font-bold shrink-0">Agendada</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30 mt-3">
+<div class="flex items-center space-x-2 text-label-sm font-label-sm text-secondary">
+<span class="material-symbols-outlined text-[15px] text-tertiary">schedule</span>
+<span>15:30</span>
+</div>
+<button class="bg-surface-container text-on-secondary-container px-3.5 py-1.5 rounded-lg text-label-sm font-label-sm font-medium hover:bg-surface-variant transition-all active:scale-95">
+              Detalhes
+            </button>
+</div>
+</article>
+</section>
+</main>
+<!-- Floating Quick Add Button (Thumb ergonomic action) -->
+<div class="absolute bottom-20 right-4 z-40">
+<button aria-label="Criar nova tarefa" class="flex items-center justify-center w-13 h-13 p-3.5 rounded-full bg-primary-container text-on-primary shadow-lg hover:bg-primary transition-transform duration-150 active:scale-95 group focus:outline-none">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</button>
+</div>
+<!-- BottomNavBar Component (Exact mapping from JSON anchors) -->
+<!-- Active Tab: "Tarefas" (Exact match for this task-centric page) -->
+<nav class="fixed md:absolute bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-xs h-16 bg-surface-container-lowest shadow-[0_-2px_12px_rgba(16,36,61,0.06)] border-t border-outline-variant/30">
+<!-- 1. Início -->
+<a class="flex flex-col items-center justify-center text-tertiary font-medium hover:text-primary transition-colors active:scale-95 duration-150 w-16" href="#">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="text-badge font-badge mt-1">Início</span>
+</a>
+<!-- 2. Stock -->
+<a class="flex flex-col items-center justify-center text-tertiary font-medium hover:text-primary transition-colors active:scale-95 duration-150 w-16" href="#">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+<span class="text-badge font-badge mt-1">Stock</span>
+</a>
+<!-- 3. Tarefas (ACTIVE ANCHOR) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold hover:text-primary transition-colors active:scale-95 duration-150 w-16 relative" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">checklist</span>
+<span class="text-badge font-badge mt-1">Tarefas</span>
+<!-- Accent Dot Indicator -->
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container absolute -bottom-1"></span>
+</a>
+<!-- 4. Relatórios -->
+<a class="flex flex-col items-center justify-center text-tertiary font-medium hover:text-primary transition-colors active:scale-95 duration-150 w-16" href="#">
+<span class="material-symbols-outlined text-[22px]">analytics</span>
+<span class="text-badge font-badge mt-1">Relatórios</span>
+</a>
+<!-- 5. Mais -->
+<a class="flex flex-col items-center justify-center text-tertiary font-medium hover:text-primary transition-colors active:scale-95 duration-150 w-16" href="#">
+<span class="material-symbols-outlined text-[22px]">more_horiz</span>
+<span class="text-badge font-badge mt-1">Mais</span>
+</a>
+</nav>
+<!-- iOS Home Indicator bar -->
+<div class="w-full h-4 pb-1 flex justify-center items-center bg-surface-container-lowest z-50">
+<div class="w-32 h-1 bg-on-surface-variant/30 rounded-full"></div>
+</div>
+</div>
+</body></html>

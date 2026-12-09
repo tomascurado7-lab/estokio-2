@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ESTOKIO - Inventário</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#b3c5ff",
+            "surface-tint": "#0054d8",
+            "surface-container": "#e9edff",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface": "#f9f9ff",
+            "surface-bright": "#f9f9ff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#bfc7d4",
+            "secondary-fixed-dim": "#b5c8e8",
+            "primary": "#0052d6",
+            "on-secondary-container": "#4f627e",
+            "primary-fixed": "#dbe1ff",
+            "surface-container-low": "#f1f3ff",
+            "error-container": "#ffdad6",
+            "on-surface": "#121b2e",
+            "surface-dim": "#d1daf4",
+            "outline": "#737687",
+            "inverse-primary": "#b3c5ff",
+            "on-tertiary-fixed": "#141c25",
+            "secondary": "#4d5f7b",
+            "on-secondary-fixed-variant": "#354862",
+            "surface-variant": "#d9e2fc",
+            "tertiary-fixed": "#dbe3f0",
+            "inverse-surface": "#273044",
+            "tertiary-container": "#6e7681",
+            "on-primary-fixed": "#00174a",
+            "surface-container-highest": "#d9e2fc",
+            "surface-container-high": "#e1e8ff",
+            "on-primary-container": "#fffeff",
+            "secondary-fixed": "#d4e3ff",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#424655",
+            "tertiary": "#555e68",
+            "secondary-container": "#cbdeff",
+            "on-tertiary-fixed-variant": "#3f4752",
+            "inverse-on-surface": "#edf0ff",
+            "primary-container": "#246bfd",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#003ea6",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#fffdff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f9f9ff",
+            "on-background": "#121b2e",
+            "on-secondary-fixed": "#071c35",
+            "outline-variant": "#c2c6d8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.25rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "gutter": "1rem",
+            "margin-desktop": "2rem",
+            "space-xl": "1.75rem",
+            "space-xs": "0.25rem",
+            "gutter-desktop": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "metric-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "metric-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "badge": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["17px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "metric-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "metric-md": ["19px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "badge": ["10px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      -moz-osx-font-smoothing: grayscale;
+      font-feature-settings: 'liga';
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex justify-center selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Screen Container -->
+<div class="w-full max-w-md bg-surface min-h-screen flex flex-col relative pb-28 shadow-2xl">
+<!-- Top Navigation / App Bar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-inverse-surface border-b border-outline-variant/30 px-space-md py-space-sm h-14 flex justify-between items-center transition-colors">
+<div class="flex items-center gap-2">
+<button aria-label="Voltar" class="p-1.5 -ml-1 text-on-surface rounded-full hover:bg-surface-container-high active:scale-95 transition-transform duration-150 flex items-center justify-center" type="button">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm font-bold text-on-surface tracking-tight">Inventário</h1>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Opções" class="p-1.5 text-on-surface-variant rounded-full hover:bg-surface-container-high active:scale-95 transition-transform duration-150 flex items-center justify-center" type="button">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+<button aria-label="Mais" class="p-1.5 -mr-1 text-on-surface-variant rounded-full hover:bg-surface-container-high active:scale-95 transition-transform duration-150 flex items-center justify-center" type="button">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-space-md pt-3 flex flex-col gap-3.5">
+<!-- Search Bar -->
+<section class="relative w-full">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-xl pl-10 pr-10 py-2.5 text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 shadow-sm transition-all" placeholder="Pesquisar produtos..." type="text"/>
+<button aria-label="Escanear Código de Barras" class="absolute right-2.5 p-1 text-outline hover:text-primary transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="barcode_scanner">barcode_scanner</span>
+</button>
+</div>
+</section>
+<!-- Category Filter Tabs -->
+<section class="w-full">
+<div class="bg-surface-container-low p-1 rounded-xl flex items-center justify-between border border-outline-variant/30 text-label-md font-label-md">
+<button class="flex-1 py-1.5 px-3 rounded-lg text-secondary font-medium hover:text-primary transition-all text-center" type="button">
+            Bar
+          </button>
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-primary-container text-on-primary-container font-semibold shadow-sm text-center" type="button">
+            Cozinha
+          </button>
+<button class="flex-1 py-1.5 px-3 rounded-lg text-secondary font-medium hover:text-primary transition-all text-center" type="button">
+            Armazém
+          </button>
+</div>
+</section>
+<!-- Section Summary Micro-Stat -->
+<div class="flex items-center justify-between px-0.5 pt-0.5">
+<span class="text-label-sm font-label-sm text-outline tracking-wider uppercase">Stock na Cozinha • 24 itens</span>
+<button class="flex items-center gap-1 text-label-sm font-label-sm text-primary font-semibold hover:underline" type="button">
+<span>Ordenar por: Nome</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="swap_vert">swap_vert</span>
+</button>
+</div>
+<!-- Inventory Items List -->
+<section class="flex flex-col gap-2.5">
+<!-- Product Item 1: Tomate -->
+<article class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-3 flex items-center justify-between shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] hover:border-outline-variant transition-all">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Close up photography of vibrant ripe red culinary tomatoes sitting on a rustic clean kitchen workstation in Maputo, Mozambique. Bright daylight studio food photography with crisp colors, deep appetizing reds, and pristine soft highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCstEWet4QtHaPQTGzrqbDWBh3P81TVeHMotxbRqaIcKNqnGoiAGY8HPZ25aDl-EvDQvyIm7BmtP00y57it-DSFbBLHAlxTOPPNlp8n9dXaIwJHy0Qd6CvpN7il3LjuwVGpgoV6IxarD-n7U5UWRKCoS_9GpJ36yL_XNdkHjQuWw_kjd8pgMRexdkM6HyhRq9gk6wgvJmOPkmEzqR-yNzIzTUcyGiYJEydKRBaUOqgn"/>
+</div>
+<div class="flex flex-col">
+<h2 class="text-body-lg font-headline-sm text-on-surface">Tomate</h2>
+<span class="text-body-sm font-body-sm text-secondary">12,5 kg</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full text-badge font-badge bg-[#169B70]/10 text-[#169B70] border border-[#169B70]/20">
+              Normal
+            </span>
+<span class="material-symbols-outlined text-outline/50 text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</article>
+<!-- Product Item 2: Frango -->
+<article class="bg-surface-container-lowest border border-[#E64B4B]/30 rounded-xl p-3 flex items-center justify-between shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] hover:border-[#E64B4B]/60 transition-all">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Professional kitchen culinary photography of fresh raw chicken breast cuts prepared neatly on a food-grade prep station. Neutral corporate clean aesthetic with precise studio illumination and soft natural tones highlighting freshness and kitchen standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiufm0ds0ZP0z_5JxtK4mU1RSbGcsPULP48IOCp60GhJ69Sno4zW4V5TLa1Dm12p3_gaBvC8GvDwkeu52dXuOcNNpQsKe-wCP5V0nAodqFUyaFnVoMlWUgqZ3se4ZHotjjTYfU62G6ZqC4UazFopmU3nWJI-XG7weBc5pCGgST6Npog6HTJ6YcgXVQVzJXRd6YDMB7gLv9AF7QpkFT1AALQrsuMfS4MxcpXQ9QhGoE"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<h2 class="text-body-lg font-headline-sm text-on-surface">Frango</h2>
+<span class="w-1.5 h-1.5 rounded-full bg-[#E64B4B]"></span>
+</div>
+<span class="text-body-sm font-body-sm text-secondary">2,4 kg</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full text-badge font-badge bg-[#E64B4B]/10 text-[#E64B4B] border border-[#E64B4B]/25">
+              Crítico
+            </span>
+<span class="material-symbols-outlined text-outline/50 text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</article>
+<!-- Product Item 3: Alface -->
+<article class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-3 flex items-center justify-between shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] hover:border-outline-variant transition-all">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Crisp fresh head of iceberg lettuce and leafy greens on a pristine stainless steel prep counter in a modern restaurant kitchen. Clean overhead natural lighting highlighting fresh morning dew drops with a serene organic culinary palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN-JeKOa4DCQ5-jtqExMD2ERPa23FLoeXru-80BuJrE4D_yAeEaZJmftvdmeb4f5QGWgFlpS8Jfr5yMTNvMpHJ7BqCA9evMtfHUo2sc-_wyWOpi9KN56GEY6PGSZoTY-u89OeF1uOLPApI4rToD02unBwxdpg6EwqCa0WBiMOrOTEgWXYdEr12s8rwEAAl1cAmjjLs1JsG-FO48pEz5pPKRHrfPoQByFQah8RM5atk"/>
+</div>
+<div class="flex flex-col">
+<h2 class="text-body-lg font-headline-sm text-on-surface">Alface</h2>
+<span class="text-body-sm font-body-sm text-secondary">3 un</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full text-badge font-badge bg-[#F2A93B]/15 text-[#C9821E] border border-[#F2A93B]/30">
+              Atenção
+            </span>
+<span class="material-symbols-outlined text-outline/50 text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</article>
+<!-- Product Item 4: Cebola -->
+<article class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-3 flex items-center justify-between shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] hover:border-outline-variant transition-all">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Fresh golden brown dry cooking onions grouped elegantly in a wooden food storage crate in an executive culinary storeroom. Soft ambient light highlighting textured paper-thin skins and earthy golden-brown tones in an organized restaurant storage ambiance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn4ETxhtWEDiIQnYG6EWhzLB4kX6QT_W72Rnag4besYQRO9kSlSEcZwfigSRh51tUR0ImGgeP9aJBfTAUsQASyxW1wF9n6ckM1whAG-aWBAkANpzu-p77SLzsy-NjXBUiARycPYtt3r1bmDUh_aDfGYT-k_0C9_ZuinlvlHte140zYg48xV6RYHlqaXjkmkTon4dz2ml6GqItNyoaco3NzrYSzKaeuYrj1mBihDxv4"/>
+</div>
+<div class="flex flex-col">
+<h2 class="text-body-lg font-headline-sm text-on-surface">Cebola</h2>
+<span class="text-body-sm font-body-sm text-secondary">8 kg</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full text-badge font-badge bg-[#169B70]/10 text-[#169B70] border border-[#169B70]/20">
+              Normal
+            </span>
+<span class="material-symbols-outlined text-outline/50 text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</article>
+<!-- Product Item 5: Arroz -->
+<article class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-3 flex items-center justify-between shadow-[0_2px_8px_-2px_rgba(16,36,61,0.04)] hover:border-outline-variant transition-all">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="High quality long grain white rice stored in a restaurant food grade container, clean culinary shot under warm balanced commercial kitchen lights. Modern SaaS gastronomy imagery with pure textures and tranquil composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj8E6UTdV9NswRxiy1T8F1W_ovAceF_3fhGLT_vYfQFgEQRq3g8iBWHoOYqpoALVY3Yjq8V5AuGoZdrZjfkfwTZJ5XENfe_edPswfIj9VDmcdchSSpUSbkaGQ-XAyn1HGKZ5a34HsAAbt_B4vm0caBdX7P6Wz3drO7-iSXYuOuqnXf_tk7kAC1H_K4Crx_Cny8bXQ0bVdOiKJYIXB6IOaI6LI-yeSGxA6DYqlgMEZl"/>
+</div>
+<div class="flex flex-col">
+<h2 class="text-body-lg font-headline-sm text-on-surface">Arroz</h2>
+<span class="text-body-sm font-body-sm text-secondary">15 kg</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full text-badge font-badge bg-[#169B70]/10 text-[#169B70] border border-[#169B70]/20">
+              Normal
+            </span>
+<span class="material-symbols-outlined text-outline/50 text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</article>
+</section>
+<!-- Quick Summary Card / Bento Note -->
+<section class="mt-1 bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="insights">insights</span>
+</div>
+<div class="flex flex-col">
+<span class="text-body-sm font-label-md text-on-surface">1 item precisa de reposição</span>
+<span class="text-label-sm font-label-sm text-secondary">Frango está abaixo do mínimo (5 kg)</span>
+</div>
+</div>
+<button class="text-primary text-label-sm font-label-md font-bold px-2 py-1 rounded hover:bg-primary/10 transition-colors" type="button">
+          Pedir
+        </button>
+</section>
+</main>
+<!-- Floating Action Center Button (Central Action) -->
+<div class="fixed bottom-10 left-1/2 -translate-x-1/2 z-50 pointer-events-auto">
+<button aria-label="Adicionar ou Contar Stock" class="w-[52px] h-[52px] rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_10px_24px_-4px_rgba(16,36,61,0.28)] hover:bg-primary active:scale-95 transition-all focus:outline-none focus:ring-4 focus:ring-primary-container/30 border-2 border-surface-container-lowest" type="button">
+<span class="material-symbols-outlined text-[28px] font-bold" data-icon="add">add</span>
+</button>
+</div>
+<!-- BottomNavBar Component (Immutable Content from Shared JSON, Stock ACTIVE) -->
+<nav class="fixed bottom-0 left-0 w-full z-40 bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant/30 shadow-[0_-4px_16px_rgba(16,36,61,0.05)] px-space-sm py-space-xs h-16 flex justify-around items-center">
+<!-- Destino 1: Início (Inactive) -->
+<button class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim font-medium hover:text-primary transition-colors active:scale-95 flex-1 py-1" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="text-badge font-badge mt-0.5">Início</span>
+</button>
+<!-- Destino 2: Stock (ACTIVE MATCH for Inventário / Stock Screen) -->
+<button class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary font-bold hover:text-primary transition-colors active:scale-95 flex-1 py-1 relative" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="inventory_2" data-weight="fill" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-badge font-badge mt-0.5">Stock</span>
+<!-- Active indicator dot -->
+<span class="w-1 h-1 rounded-full bg-primary-container mt-0.5"></span>
+</button>
+<!-- Space Gap for Centered Floating Button -->
+<div aria-hidden="true" class="flex-1 w-10 pointer-events-none"></div>
+<!-- Destino 3: Tarefas (Inactive) -->
+<button class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim font-medium hover:text-primary transition-colors active:scale-95 flex-1 py-1" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="checklist">checklist</span>
+<span class="text-badge font-badge mt-0.5">Tarefas</span>
+</button>
+<!-- Destino 4: Relatórios (Inactive) -->
+<button class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim font-medium hover:text-primary transition-colors active:scale-95 flex-1 py-1" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="analytics">analytics</span>
+<span class="text-badge font-badge mt-0.5">Relatórios</span>
+</button>
+<!-- Destino 5: Mais (Inactive) -->
+<button class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim font-medium hover:text-primary transition-colors active:scale-95 flex-1 py-1" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="more_horiz">more_horiz</span>
+<span class="text-badge font-badge mt-0.5">Mais</span>
+</button>
+</nav>
+</div>
+</body></html>

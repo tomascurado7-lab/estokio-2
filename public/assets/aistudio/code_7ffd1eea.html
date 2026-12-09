@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ESTOKIO — Receção de mercadoria</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration Verbatim -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#b3c5ff",
+            "surface-tint": "#0054d8",
+            "surface-container": "#e9edff",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface": "#f9f9ff",
+            "surface-bright": "#f9f9ff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#bfc7d4",
+            "secondary-fixed-dim": "#b5c8e8",
+            "primary": "#0052d6",
+            "on-secondary-container": "#4f627e",
+            "primary-fixed": "#dbe1ff",
+            "surface-container-low": "#f1f3ff",
+            "error-container": "#ffdad6",
+            "on-surface": "#121b2e",
+            "surface-dim": "#d1daf4",
+            "outline": "#737687",
+            "inverse-primary": "#b3c5ff",
+            "on-tertiary-fixed": "#141c25",
+            "secondary": "#4d5f7b",
+            "on-secondary-fixed-variant": "#354862",
+            "surface-variant": "#d9e2fc",
+            "tertiary-fixed": "#dbe3f0",
+            "inverse-surface": "#273044",
+            "tertiary-container": "#6e7681",
+            "on-primary-fixed": "#00174a",
+            "surface-container-highest": "#d9e2fc",
+            "surface-container-high": "#e1e8ff",
+            "on-primary-container": "#fffeff",
+            "secondary-fixed": "#d4e3ff",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#424655",
+            "tertiary": "#555e68",
+            "secondary-container": "#cbdeff",
+            "on-tertiary-fixed-variant": "#3f4752",
+            "inverse-on-surface": "#edf0ff",
+            "primary-container": "#246bfd",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#003ea6",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#fffdff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f9f9ff",
+            "on-background": "#121b2e",
+            "on-secondary-fixed": "#071c35",
+            "outline-variant": "#c2c6d8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.25rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "gutter": "1rem",
+            "margin-desktop": "2rem",
+            "space-xl": "1.75rem",
+            "space-xs": "0.25rem",
+            "gutter-desktop": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "metric-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "metric-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "badge": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["17px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "metric-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "metric-md": ["19px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "badge": ["10px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col justify-between items-center selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Wrapper / Central Frame -->
+<div class="w-full max-w-md bg-surface min-h-screen flex flex-col relative pb-28 shadow-sm">
+<!-- Top Status Bar & App Header (Conforming to TopAppBar JSON tokens & Mobile ergonomics) -->
+<header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-md px-space-md py-space-sm h-14 flex justify-between items-center border-b border-outline-variant/40">
+<button aria-label="Voltar" class="w-9 h-9 flex items-center justify-center rounded-xl text-on-surface hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[22px]" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex items-center space-x-2">
+<h1 class="text-headline-sm font-headline-sm text-on-surface tracking-tight">Receção de mercadoria</h1>
+</div>
+<button aria-label="Mais opções" class="w-9 h-9 flex items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[22px]" data-icon="more_vert">more_vert</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-space-md pt-space-md pb-space-sm space-y-4">
+<!-- Supplier & Invoice Overview Bento Card -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/50 shadow-sm relative overflow-hidden">
+<div class="flex items-start justify-between mb-3">
+<div class="space-y-1">
+<span class="text-label-sm font-label-sm text-tertiary uppercase tracking-wider block">Fornecedor</span>
+<div class="flex items-center space-x-2">
+<span class="text-headline-sm font-headline-sm text-on-surface">Distribuidora Silva</span>
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container/60 text-secondary text-label-sm font-label-sm">
+            Em conferência
+          </span>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-3 border-t border-outline-variant/30">
+<div>
+<span class="text-label-sm font-label-sm text-tertiary block">Data de entrega</span>
+<span class="text-body-md font-body-md font-semibold text-on-surface">05/07/2025</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-tertiary block">Nº Fatura / Guia</span>
+<span class="text-body-md font-body-md font-semibold text-on-surface">FT-2025/89</span>
+</div>
+</div>
+<div class="mt-3 bg-surface-container-low rounded-lg p-2.5 flex items-center justify-between">
+<div class="flex items-center space-x-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="local_shipping">local_shipping</span>
+<span class="text-body-sm font-body-sm">Veículo refrigerado nº 04</span>
+</div>
+<span class="text-label-sm font-label-sm text-primary font-bold">10:45 MAP</span>
+</div>
+</section>
+<!-- Checklist Progress Summary -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center space-x-2">
+<span class="text-headline-sm font-headline-sm text-on-surface">Itens para conferência</span>
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary-fixed text-primary text-label-sm font-bold">3</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">3 de 3 conferidos</span>
+</div>
+<!-- Item Checklist Rows -->
+<section class="space-y-2.5">
+<!-- Item 1: Tomate -->
+<article class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/50 shadow-sm flex items-center justify-between transition-all hover:border-primary/40">
+<div class="flex items-center space-x-3">
+<div class="w-11 h-11 rounded-xl bg-error-container/40 flex items-center justify-center flex-shrink-0 text-error">
+<span class="material-symbols-outlined text-[24px]" data-icon="nutrition">nutrition</span>
+</div>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface leading-tight">Tomate</h2>
+<div class="flex items-center space-x-2 mt-0.5">
+<span class="text-body-sm font-body-sm text-tertiary">Legumes frescos</span>
+<span class="text-body-sm text-outline-variant">•</span>
+<span class="text-body-sm font-body-sm text-tertiary">Esp: <span class="font-semibold text-on-surface">10 kg</span></span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<div class="text-right">
+<span class="text-label-sm font-label-sm text-tertiary block">Recebido</span>
+<span class="text-metric-md font-metric-md text-on-surface">10 <span class="text-label-md font-label-md text-secondary font-medium">kg</span></span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary-container border border-primary/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</article>
+<!-- Item 2: Frango -->
+<article class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/50 shadow-sm flex items-center justify-between transition-all hover:border-primary/40">
+<div class="flex items-center space-x-3">
+<div class="w-11 h-11 rounded-xl bg-secondary-container/40 flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[24px]" data-icon="set_meal">set_meal</span>
+</div>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface leading-tight">Frango</h2>
+<div class="flex items-center space-x-2 mt-0.5">
+<span class="text-body-sm font-body-sm text-tertiary">Carnes congeladas</span>
+<span class="text-body-sm text-outline-variant">•</span>
+<span class="text-body-sm font-body-sm text-tertiary">Esp: <span class="font-semibold text-on-surface">8 kg</span></span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<div class="text-right">
+<span class="text-label-sm font-label-sm text-tertiary block">Recebido</span>
+<span class="text-metric-md font-metric-md text-on-surface">8 <span class="text-label-md font-label-md text-secondary font-medium">kg</span></span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary-container border border-primary/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</article>
+<!-- Item 3: Azeite -->
+<article class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/50 shadow-sm flex items-center justify-between transition-all hover:border-primary/40">
+<div class="flex items-center space-x-3">
+<div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-[24px]" data-icon="liquor">liquor</span>
+</div>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface leading-tight">Azeite</h2>
+<div class="flex items-center space-x-2 mt-0.5">
+<span class="text-body-sm font-body-sm text-tertiary">Mercearia fina</span>
+<span class="text-body-sm text-outline-variant">•</span>
+<span class="text-body-sm font-body-sm text-tertiary">Esp: <span class="font-semibold text-on-surface">3 un</span></span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<div class="text-right">
+<span class="text-label-sm font-label-sm text-tertiary block">Recebido</span>
+<span class="text-metric-md font-metric-md text-on-surface">3 <span class="text-label-md font-label-md text-secondary font-medium">un</span></span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary-container border border-primary/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</article>
+</section>
+<!-- Value and Verification Card -->
+<section class="bg-surface-container-high/60 rounded-xl p-space-md border border-outline-variant/40 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-primary shadow-2xs">
+<span class="material-symbols-outlined text-[22px]" data-icon="receipt_long">receipt_long</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-tertiary block">Valor total faturado</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">4.850 MT</span>
+</div>
+</div>
+<span class="text-badge font-badge text-secondary bg-surface-container-lowest px-2.5 py-1 rounded-full border border-outline-variant/40 uppercase">
+          Sem Quebras
+        </span>
+</section>
+<!-- Action Panel Buttons -->
+<div class="pt-2 space-y-2.5">
+<!-- Secondary Action: Discrepancies -->
+<button class="w-full h-12 rounded-xl bg-surface-container hover:bg-surface-variant text-primary font-headline-sm text-label-md transition-colors duration-150 flex items-center justify-center space-x-2 active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="warning_amber">warning_amber</span>
+<span>Registar discrepâncias</span>
+</button>
+<!-- Primary CTA: Confirm Receipt -->
+<button class="w-full h-12 rounded-xl bg-primary-container hover:bg-primary text-on-primary-container font-headline-sm text-label-md shadow-md transition-all duration-150 flex items-center justify-center space-x-2 active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="task_alt">task_alt</span>
+<span>Confirmar receção</span>
+</button>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Faithful Execution of Shared Components JSON) -->
+<!-- Label texts: ["Início", "Stock", "Tarefas", "Relatórios", "Mais"] -->
+<!-- Contextual Active: 'Tarefas' (Delivery checklist & receipt destination) -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-50 flex justify-around items-center px-space-sm py-space-xs h-16 bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant/50 shadow-md">
+<!-- Tab 1: Início -->
+<a class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-150 group" href="#inicio">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors" data-icon="home">home</span>
+<span class="text-badge font-badge tracking-wider mt-0.5">Início</span>
+</a>
+<!-- Tab 2: Stock -->
+<a class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-150 group" href="#stock">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors" data-icon="inventory_2">inventory_2</span>
+<span class="text-badge font-badge tracking-wider mt-0.5">Stock</span>
+</a>
+<!-- Tab 3: Tarefas (ACTIVE MATCH FOR RECEÇÃO/ENTREGAS) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary font-bold hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-150 relative" href="#tarefas">
+<span class="material-symbols-outlined text-[22px]" data-icon="checklist" style="font-variation-settings: 'FILL' 1;">checklist</span>
+<span class="text-badge font-badge tracking-wider mt-0.5">Tarefas</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary absolute -bottom-1"></span>
+</a>
+<!-- Tab 4: Relatórios -->
+<a class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-150 group" href="#relatorios">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors" data-icon="analytics">analytics</span>
+<span class="text-badge font-badge tracking-wider mt-0.5">Relatórios</span>
+</a>
+<!-- Tab 5: Mais -->
+<a class="flex flex-col items-center justify-center text-tertiary dark:text-tertiary-fixed-dim font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-150 group" href="#mais">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors" data-icon="more_horiz">more_horiz</span>
+<span class="text-badge font-badge tracking-wider mt-0.5">Mais</span>
+</a>
+</nav>
+</div>
+</body></html>
